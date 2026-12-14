@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>My Expenses</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#758096;--line:#e8ebf1;--accent:#5267e8;--green:#16865b;--red:#d94b59}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
+main{max-width:620px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:20px 2px 16px}.top h1{font-size:25px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:4px}.pill{background:#e9edff;color:#4357d5;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:700}
+.card{background:var(--card);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 5px 20px #1b2a4410}.hero{background:#17233a;color:white;padding:22px}.hero .muted{color:#bdc7d9}.big{font-size:34px;font-weight:800;letter-spacing:-1px;margin:7px 0 3px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#ffffff12;border-radius:14px;padding:12px}.stat strong{display:block;font-size:19px;margin-top:5px}.label{font-size:12px;color:var(--muted)}.hero .label{color:#bdc7d9}
+h2{font-size:17px;margin:0 0 15px}.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:7px}input,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;background:white;color:var(--ink);font:inherit;outline:none}input:focus,select:focus{border-color:var(--accent)}button{border:0;border-radius:13px;padding:14px 16px;font:700 15px inherit;cursor:pointer}.primary{width:100%;background:var(--accent);color:white;margin-top:5px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.filters{display:flex;gap:8px;align-items:center}.filters select{max-width:170px;padding:10px}.item{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}.ico{width:40px;height:40px;border-radius:13px;background:#f0f2ff;display:grid;place-items:center;font-size:19px}.iteminfo{flex:1;min-width:0}.iteminfo strong{display:block;font-size:14px}.iteminfo small{color:var(--muted);font-size:12px}.amt{font-weight:750;white-space:nowrap}.del{background:#fff0f1;color:var(--red);padding:8px 10px;font-size:12px}.empty{text-align:center;color:var(--muted);padding:24px 8px}.barrow{display:grid;grid-template-columns:95px 1fr 75px;gap:9px;align-items:center;margin:12px 0;font-size:12px}.track{height:9px;background:#eef0f5;border-radius:20px;overflow:hidden}.fill{height:100%;background:var(--accent);border-radius:20px}.barrow b{text-align:right}.actions{display:flex;gap:9px;flex-wrap:wrap}.secondary{background:#eef0ff;color:#4357d5;flex:1}.danger{background:#fff0f1;color:var(--red);flex:1}.hint{font-size:12px;color:var(--muted);line-height:1.5}.tabs{display:flex;gap:7px;background:#e9edf5;padding:5px;border-radius:13px;margin:10px 0}.tabs button{flex:1;padding:10px;background:transparent;color:var(--muted)}.tabs button.active{background:white;color:var(--ink);box-shadow:0 2px 6px #0000000c}
+</style>
+</head>
+<body><main>
+<header class="top"><div><h1>My Expenses</h1><div class="sub">Your money, clearly tracked.</div></div><span class="pill">INR ₹</span></header>
+<section class="card hero">
+ <div class="muted label">TOTAL SPENDING · ALL TIME</div><div class="big" id="total">₹0</div>
+ <div class="stats"><div class="stat"><span class="label">This month</span><strong id="monthTotal">₹0</strong></div><div class="stat"><span class="label">Transactions</span><strong id="count">0</strong></div></div>
+</section>
+<section class="card">
+<h2>Add an expense</h2>
+<form id="expenseForm">
+ <div class="field"><label for="amount">Amount (₹)</label><input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="e.g. 250" required></div>
+ <div class="field"><label for="category">Category</label><select id="category"><option>Food</option><option>Transport</option><option>Shopping</option><option>Rent & Bills</option><option>Entertainment</option><option>Health</option><option>Travel</option><option>Other</option></select></div>
+ <div class="field"><label for="note">Description (optional)</label><input id="note" maxlength="80" placeholder="Lunch, groceries, cab..."></div>
+ <div class="field"><label for="date">Date</label><input id="date" type="date" required></div>
+ <button class="primary" type="submit">＋ Add expense</button>
+</form>
+</section>
+<section class="card">
+<div class="row"><h2 style="margin:0">Monthly overview</h2><select id="monthSelect" aria-label="Choose month" style="width:auto;max-width:165px;padding:9px"></select></div>
+<div style="font-size:27px;font-weight:800;margin:15px 0 4px" id="selectedMonthTotal">₹0</div><div class="label" id="monthCaption">Spending by category</div>
+<div id="categoryChart"></div>
+</section>
+<section class="card">
+<div class="row"><h2 style="margin:0">Expense history</h2><select id="filter" style="width:auto;max-width:145px;padding:9px"><option value="All">All categories</option><option>Food</option><option>Transport</option><option>Shopping</option><option>Rent & Bills</option><option>Entertainment</option><option>Health</option><option>Travel</option><option>Other</option></select></div>
+<div id="history"></div>
+</section>
+<section class="card">
+<h2>Backup & data</h2><div class="actions"><button class="secondary" id="export">Export CSV</button><button class="secondary" id="backup">Download backup</button><button class="secondary" id="restoreBtn">Restore backup</button><input id="restore" type="file" accept="application/json" hidden></div>
+<p class="hint">Your entries are saved on this device in this browser. Export a backup regularly, especially before changing or clearing your browser data. This version does not sync across devices.</p>
+</section>
+</main>
+<script>
+const KEY='my-expenses-v1', cats=['Food','Transport','Shopping','Rent & Bills','Entertainment','Health','Travel','Other'];
+const icons={'Food':'🍔','Transport':'🚗','Shopping':'🛍️','Rent & Bills':'🏠','Entertainment':'🎬','Health':'💊','Travel':'✈️','Other':'📦'};
+let expenses=[]; try{expenses=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(expenses))expenses=[]}catch{expenses=[]}
+const $=id=>document.getElementById(id), money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+$('date').value=today();
+function save(){localStorage.setItem(KEY,JSON.stringify(expenses));render()}
+function monthKey(d){return (d||'').slice(0,7)}
+function monthName(k){if(!k)return 'Selected month';let [y,m]=k.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'})}
+function render(){
+ const now=today().slice(0,7), total=expenses.reduce((s,e)=>s+e.amount,0), mt=expenses.filter(e=>monthKey(e.date)===now).reduce((s,e)=>s+e.amount,0);
+ $('total').textContent=money(total);$('monthTotal').textContent=money(mt);$('count').textContent=expenses.length;
+ const months=[...new Set([now,...expenses.map(e=>monthKey(e.date)).filter(Boolean)])].sort().reverse();
+ const prev=$('monthSelect').value;$('monthSelect').innerHTML=months.map(m=>`<option value="${m}">${monthName(m)}</option>`).join('');
+ $('monthSelect').value=months.includes(prev)?prev:now;renderMonth();renderHistory();
+}
+function renderMonth(){
+ const m=$('monthSelect').value, list=expenses.filter(e=>monthKey(e.date)===m), total=list.reduce((s,e)=>s+e.amount,0);
+ $('selectedMonthTotal').textContent=money(total);$('monthCaption').textContent=monthName(m)+' · spending by category';
+ const sums=cats.map(c=>({c,v:list.filter(e=>e.category===c).reduce((s,e)=>s+e.amount,0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+ $('categoryChart').innerHTML=sums.length?sums.map(x=>`<div class="barrow"><span>${icons[x.c]} ${x.c}</span><div class="track"><div class="fill" style="width:${total?x.v/total*100:0}%"></div></div><b>${money(x.v)}</b></div>`).join(''):'<div class="empty">No expenses for this month yet.</div>';
+}
+function renderHistory(){
+ const f=$('filter').value, list=[...expenses].filter(e=>f==='All'||e.category===f).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.id-a.id);
+ $('history').innerHTML=list.length?list.map(e=>`<div class="item"><div class="ico">${icons[e.category]||'📦'}</div><div class="iteminfo"><strong>${escapeHtml(e.note||e.category)}</strong><small>${e.category} · ${new Date((e.date||today())+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</small></div><span class="amt">${money(e.amount)}</span><button class="del" data-del="${e.id}" aria-label="Delete expense">Delete</button></div>`).join(''):'<div class="empty">No expenses here yet. Add one above.</div>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('expenseForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('amount').value);if(!Number.isFinite(amount)||amount<=0)return;expenses.push({id:Date.now()+Math.random(),amount,category:$('category').value,note:$('note').value.trim(),date:$('date').value||today()});$('amount').value='';$('note').value='';$('date').value=today();save()});
+$('history').addEventListener('click',e=>{const id=e.target.dataset.del;if(id){expenses=expenses.filter(x=>String(x.id)!==id);save()}});
+$('monthSelect').addEventListener('change',renderMonth);$('filter').addEventListener('change',renderHistory);
+$('export').onclick=()=>{const rows=[['Date','Category','Description','Amount'],...expenses.map(e=>[e.date,e.category,e.note,e.amount])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');download('expenses.csv','text/csv',csv)};
+$('backup').onclick=()=>download('expense-backup.json','application/json',JSON.stringify(expenses,null,2));
+function download(name,type,data){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+$('restoreBtn').onclick=()=>$('restore').click();
+$('restore').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data)||!data.every(x=>Number(x.amount)>0&&cats.includes(x.category)))throw Error();if(confirm('Replace your current expenses with this backup?')){expenses=data;save()}}catch{alert('That backup file is not valid.')}e.target.value=''};
+render();
+</script></body></html>
