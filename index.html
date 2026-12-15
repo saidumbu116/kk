@@ -12,80 +12,513 @@
 <title>My Expenses</title>
 <style>
 :root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#758096;--line:#e8ebf1;--accent:#5267e8;--green:#16865b;--red:#d94b59}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
-main{max-width:620px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:20px 2px 16px}.top h1{font-size:25px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:4px}.pill{background:#e9edff;color:#4357d5;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:700}
-.card{background:var(--card);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 5px 20px #1b2a4410}.hero{background:#17233a;color:white;padding:22px}.hero .muted{color:#bdc7d9}.big{font-size:34px;font-weight:800;letter-spacing:-1px;margin:7px 0 3px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#ffffff12;border-radius:14px;padding:12px}.stat strong{display:block;font-size:19px;margin-top:5px}.label{font-size:12px;color:var(--muted)}.hero .label{color:#bdc7d9}
-h2{font-size:17px;margin:0 0 15px}.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:7px}input,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;background:white;color:var(--ink);font:inherit;outline:none}input:focus,select:focus{border-color:var(--accent)}button{border:0;border-radius:13px;padding:14px 16px;font:700 15px inherit;cursor:pointer}.primary{width:100%;background:var(--accent);color:white;margin-top:5px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.filters{display:flex;gap:8px;align-items:center}.filters select{max-width:170px;padding:10px}.item{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}.ico{width:40px;height:40px;border-radius:13px;background:#f0f2ff;display:grid;place-items:center;font-size:19px}.iteminfo{flex:1;min-width:0}.iteminfo strong{display:block;font-size:14px}.iteminfo small{color:var(--muted);font-size:12px}.amt{font-weight:750;white-space:nowrap}.del{background:#fff0f1;color:var(--red);padding:8px 10px;font-size:12px}.empty{text-align:center;color:var(--muted);padding:24px 8px}.barrow{display:grid;grid-template-columns:95px 1fr 75px;gap:9px;align-items:center;margin:12px 0;font-size:12px}.track{height:9px;background:#eef0f5;border-radius:20px;overflow:hidden}.fill{height:100%;background:var(--accent);border-radius:20px}.barrow b{text-align:right}.actions{display:flex;gap:9px;flex-wrap:wrap}.secondary{background:#eef0ff;color:#4357d5;flex:1}.danger{background:#fff0f1;color:var(--red);flex:1}.hint{font-size:12px;color:var(--muted);line-height:1.5}.tabs{display:flex;gap:7px;background:#e9edf5;padding:5px;border-radius:13px;margin:10px 0}.tabs button{flex:1;padding:10px;background:transparent;color:var(--muted)}.tabs button.active{background:white;color:var(--ink);box-shadow:0 2px 6px #0000000c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
+main{max-width:620px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 2px 12px}
+.top h1{font-size:25px;margin:0}
+.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.pill{background:#e9edff;color:#4357d5;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+.card{background:var(--card);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 5px 20px #1b2a4410}
+.hero{background:#17233a;color:white;padding:22px}
+.hero .muted{color:#bdc7d9}
+.big{font-size:34px;font-weight:800;letter-spacing:-1px;margin:7px 0 3px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat{background:#ffffff12;border-radius:14px;padding:12px}
+.stat strong{display:block;font-size:19px;margin-top:5px}
+.label{font-size:12px;color:var(--muted)}
+.hero .label{color:#bdc7d9}
+.subline{margin-top:10px;font-size:12px;color:#bdc7d9}
+h2{font-size:17px;margin:0 0 15px}
+.field{margin:12px 0}
+.field label{display:block;font-size:13px;font-weight:650;margin-bottom:7px}
+input,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;background:white;color:var(--ink);font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--accent)}
+button{border:0;border-radius:13px;padding:14px 16px;font:700 15px inherit;cursor:pointer}
+.primary{width:100%;background:var(--accent);color:white;margin-top:5px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.inline-row{display:flex;gap:8px;align-items:center}
+.inline-row > :first-child{flex:1;min-width:0}
+.mini-btn{background:#eef0ff;color:#4357d5;padding:12px 13px;font-size:13px;border-radius:12px;white-space:nowrap}
+.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.filters select{width:auto;max-width:155px;padding:9px;font-size:14px}
+.item{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0;padding-bottom:2px}
+.ico{width:40px;height:40px;border-radius:13px;background:#f0f2ff;display:grid;place-items:center;font-size:19px;flex-shrink:0}
+.iteminfo{flex:1;min-width:0}
+.iteminfo strong{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iteminfo small{color:var(--muted);font-size:12px;display:block;margin-top:2px}
+.badge{display:inline-block;background:#eef0ff;color:#4357d5;border-radius:8px;padding:2px 7px;font-size:11px;font-weight:700;margin-right:5px}
+.amt{font-weight:750;white-space:nowrap}
+.del{background:#fff0f1;color:var(--red);padding:8px 10px;font-size:12px}
+.empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:14px}
+.barrow{display:grid;grid-template-columns:105px 1fr 78px;gap:9px;align-items:center;margin:12px 0;font-size:12px}
+.barrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{height:9px;background:#eef0f5;border-radius:20px;overflow:hidden}
+.fill{height:100%;background:var(--accent);border-radius:20px}
+.barrow b{text-align:right}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.secondary{background:#eef0ff;color:#4357d5;flex:1}
+.danger{background:#fff0f1;color:var(--red);flex:1}
+.hint{font-size:12px;color:var(--muted);line-height:1.5}
+.tabs{display:flex;gap:7px;background:#e9edf5;padding:5px;border-radius:13px;margin:8px 0 12px}
+.tabs button{flex:1;padding:10px;background:transparent;color:var(--muted);font-size:14px}
+.tabs button.active{background:white;color:var(--ink);box-shadow:0 2px 6px #0000000c}
+.group-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.group-tile{text-align:left;background:#f7f8fc;border:1.5px solid var(--line);border-radius:15px;padding:13px;color:var(--ink);transition:border-color .15s,background .15s}
+.group-tile.active{background:#eef1ff;border-color:var(--accent)}
+.group-tile .gname{display:block;font-size:14px;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.group-tile .gamt{display:block;font-size:18px;font-weight:800;margin:5px 0 2px;color:var(--accent)}
+.group-tile .gmeta{display:block;font-size:12px;color:var(--muted)}
+.summary-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);gap:10px}
+.summary-row:last-child{border-bottom:0;padding-bottom:2px}
+.summary-link{background:none;padding:0;color:var(--ink);font:inherit;font-weight:700;text-align:left;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hidden{display:none!important}
+@media (max-width:440px){.group-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body><main>
-<header class="top"><div><h1>My Expenses</h1><div class="sub">Your money, clearly tracked.</div></div><span class="pill">INR ₹</span></header>
-<section class="card hero">
- <div class="muted label">TOTAL SPENDING · ALL TIME</div><div class="big" id="total">₹0</div>
- <div class="stats"><div class="stat"><span class="label">This month</span><strong id="monthTotal">₹0</strong></div><div class="stat"><span class="label">Transactions</span><strong id="count">0</strong></div></div>
-</section>
+<header class="top">
+  <div><h1>My Expenses</h1><div class="sub">Your money, clearly tracked.</div></div>
+  <span class="pill">INR ₹</span>
+</header>
+
+<div class="tabs" role="tablist" aria-label="View mode">
+  <button type="button" id="tabOverall" class="active" role="tab" aria-selected="true">Overall</button>
+  <button type="button" id="tabGroups" role="tab" aria-selected="false">Groups</button>
+</div>
+
+<div id="overallView">
+  <section class="card hero">
+    <div class="muted label">OVERALL SPENDING · ALL TIME</div>
+    <div class="big" id="total">₹0</div>
+    <div class="stats">
+      <div class="stat"><span class="label">This month</span><strong id="monthTotal">₹0</strong></div>
+      <div class="stat"><span class="label">Transactions</span><strong id="count">0</strong></div>
+    </div>
+    <div class="subline" id="overallSplit">Personal/General: ₹0 · Groups: ₹0</div>
+  </section>
+
+  <section class="card">
+    <h2>Add an expense</h2>
+    <form id="expenseForm">
+      <div class="field"><label for="amount">Amount (₹)</label><input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="e.g. 250" required></div>
+      <div class="field"><label for="category">Category</label><select id="category"><option>Food</option><option>Transport</option><option>Shopping</option><option>Rent &amp; Bills</option><option>Entertainment</option><option>Health</option><option>Travel</option><option>Other</option></select></div>
+      <div class="field">
+        <label for="groupInput">Group (optional)</label>
+        <div class="inline-row">
+          <select id="groupInput"></select>
+          <button type="button" class="mini-btn" id="toggleNewGroupBtn">＋ New</button>
+        </div>
+        <div class="inline-row hidden" id="inlineNewGroupBox" style="margin-top:8px">
+          <input id="inlineNewGroupName" maxlength="40" placeholder="e.g. Goa Trip, Home...">
+          <button type="button" class="mini-btn" id="saveInlineGroupBtn">Add</button>
+        </div>
+      </div>
+      <div class="field"><label for="note">Description (optional)</label><input id="note" maxlength="80" placeholder="Lunch, groceries, cab..."></div>
+      <div class="field"><label for="date">Date</label><input id="date" type="date" required></div>
+      <button class="primary" type="submit">＋ Add expense</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="row"><h2 style="margin:0">Monthly overview</h2><select id="monthSelect" aria-label="Choose month" style="width:auto;max-width:165px;padding:9px"></select></div>
+    <div style="font-size:27px;font-weight:800;margin:15px 0 4px" id="selectedMonthTotal">₹0</div>
+    <div class="label" id="monthCaption">Spending by category</div>
+    <div id="categoryChart"></div>
+  </section>
+
+  <section class="card">
+    <div class="row"><h2 style="margin:0">Group-wise totals</h2><button type="button" class="mini-btn" id="manageGroupsBtn">Manage groups</button></div>
+    <div id="overallGroupSummary"></div>
+  </section>
+
+  <section class="card">
+    <div class="row" style="flex-wrap:wrap">
+      <h2 style="margin:0">Expense history</h2>
+      <div class="filters">
+        <select id="groupFilter" aria-label="Filter by group"></select>
+        <select id="filter" aria-label="Filter by category"><option value="All">All categories</option><option>Food</option><option>Transport</option><option>Shopping</option><option>Rent &amp; Bills</option><option>Entertainment</option><option>Health</option><option>Travel</option><option>Other</option></select>
+      </div>
+    </div>
+    <div id="history"></div>
+  </section>
+</div>
+
+<div id="groupsView" class="hidden">
+  <section class="card">
+    <h2>Your groups</h2>
+    <form id="createGroupForm" class="inline-row">
+      <input id="newGroupName" maxlength="40" placeholder="New group (e.g. Goa Trip, Wedding...)" required>
+      <button type="submit" class="mini-btn">＋ Create</button>
+    </form>
+    <div id="groupTiles"></div>
+  </section>
+
+  <div id="activeGroupSection" class="hidden">
+    <section class="card hero">
+      <div class="row">
+        <div>
+          <div class="muted label">GROUP SPENDING</div>
+          <div class="big" id="groupHeroTotal">₹0</div>
+        </div>
+        <button type="button" class="del" id="deleteActiveGroupBtn">Delete group</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="label">Selected group</span><strong id="groupHeroName">-</strong></div>
+        <div class="stat"><span class="label">Transactions</span><strong id="groupHeroCount">0</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="groupAddTitle">Add expense to group</h2>
+      <form id="groupExpenseForm">
+        <div class="field"><label for="gAmount">Amount (₹)</label><input id="gAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="e.g. 250" required></div>
+        <div class="field"><label for="gCategory">Category</label><select id="gCategory"><option>Food</option><option>Transport</option><option>Shopping</option><option>Rent &amp; Bills</option><option>Entertainment</option><option>Health</option><option>Travel</option><option>Other</option></select></div>
+        <div class="field"><label for="gNote">Description (optional)</label><input id="gNote" maxlength="80" placeholder="Hotel, cab, tickets..."></div>
+        <div class="field"><label for="gDate">Date</label><input id="gDate" type="date" required></div>
+        <button class="primary" type="submit">＋ Add to group</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Group category breakdown</h2>
+      <div id="groupCategoryChart"></div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2 style="margin:0">Group expenses</h2>
+        <select id="groupCatFilter" aria-label="Filter group by category" style="width:auto;max-width:145px;padding:9px"><option value="All">All categories</option><option>Food</option><option>Transport</option><option>Shopping</option><option>Rent &amp; Bills</option><option>Entertainment</option><option>Health</option><option>Travel</option><option>Other</option></select>
+      </div>
+      <div id="groupHistory"></div>
+    </section>
+  </div>
+</div>
+
 <section class="card">
-<h2>Add an expense</h2>
-<form id="expenseForm">
- <div class="field"><label for="amount">Amount (₹)</label><input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="e.g. 250" required></div>
- <div class="field"><label for="category">Category</label><select id="category"><option>Food</option><option>Transport</option><option>Shopping</option><option>Rent & Bills</option><option>Entertainment</option><option>Health</option><option>Travel</option><option>Other</option></select></div>
- <div class="field"><label for="note">Description (optional)</label><input id="note" maxlength="80" placeholder="Lunch, groceries, cab..."></div>
- <div class="field"><label for="date">Date</label><input id="date" type="date" required></div>
- <button class="primary" type="submit">＋ Add expense</button>
-</form>
-</section>
-<section class="card">
-<div class="row"><h2 style="margin:0">Monthly overview</h2><select id="monthSelect" aria-label="Choose month" style="width:auto;max-width:165px;padding:9px"></select></div>
-<div style="font-size:27px;font-weight:800;margin:15px 0 4px" id="selectedMonthTotal">₹0</div><div class="label" id="monthCaption">Spending by category</div>
-<div id="categoryChart"></div>
-</section>
-<section class="card">
-<div class="row"><h2 style="margin:0">Expense history</h2><select id="filter" style="width:auto;max-width:145px;padding:9px"><option value="All">All categories</option><option>Food</option><option>Transport</option><option>Shopping</option><option>Rent & Bills</option><option>Entertainment</option><option>Health</option><option>Travel</option><option>Other</option></select></div>
-<div id="history"></div>
-</section>
-<section class="card">
-<h2>Backup & data</h2><div class="actions"><button class="secondary" id="export">Export CSV</button><button class="secondary" id="backup">Download backup</button><button class="secondary" id="restoreBtn">Restore backup</button><input id="restore" type="file" accept="application/json" hidden></div>
-<p class="hint">Your entries are saved on this device in this browser. Export a backup regularly, especially before changing or clearing your browser data. This version does not sync across devices.</p>
+  <h2>Backup &amp; data</h2>
+  <div class="actions">
+    <button type="button" class="secondary" id="export">Export CSV</button>
+    <button type="button" class="secondary" id="backup">Download backup</button>
+    <button type="button" class="secondary" id="restoreBtn">Restore backup</button>
+    <input id="restore" type="file" accept="application/json" hidden>
+  </div>
+  <p class="hint">Your entries are saved on this device in this browser. Export a backup regularly, especially before changing or clearing your browser data. This version does not sync across devices.</p>
 </section>
 </main>
 <script>
-const KEY='my-expenses-v1', cats=['Food','Transport','Shopping','Rent & Bills','Entertainment','Health','Travel','Other'];
+const KEY='my-expenses-v1', GROUP_KEY='my-expenses-groups-v1';
+const cats=['Food','Transport','Shopping','Rent & Bills','Entertainment','Health','Travel','Other'];
 const icons={'Food':'🍔','Transport':'🚗','Shopping':'🛍️','Rent & Bills':'🏠','Entertainment':'🎬','Health':'💊','Travel':'✈️','Other':'📦'};
-let expenses=[]; try{expenses=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(expenses))expenses=[]}catch{expenses=[]}
-const $=id=>document.getElementById(id), money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const $=id=>document.getElementById(id);
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
 const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const cleanGroup=g=>typeof g==='string'?g.trim().slice(0,40):'';
+
+let expenses=[];
+try{
+  const raw=JSON.parse(localStorage.getItem(KEY)||'[]');
+  if(Array.isArray(raw)) expenses=raw.map(e=>({...e,group:cleanGroup(e.group)}));
+}catch{expenses=[]}
+
+let groups=[];
+try{
+  const rawG=JSON.parse(localStorage.getItem(GROUP_KEY)||'[]');
+  if(Array.isArray(rawG)) groups=rawG.map(cleanGroup).filter(Boolean);
+}catch{groups=[]}
+
+function syncGroupsFromExpenses(){
+  const seen=new Set(groups.map(g=>g.toLowerCase()));
+  for(const e of expenses){
+    const g=cleanGroup(e.group);
+    if(g&&!seen.has(g.toLowerCase())){seen.add(g.toLowerCase());groups.push(g)}
+  }
+}
+syncGroupsFromExpenses();
+
+let activeTab='overall';
+let activeGroup=groups[0]||'';
 $('date').value=today();
-function save(){localStorage.setItem(KEY,JSON.stringify(expenses));render()}
-function monthKey(d){return (d||'').slice(0,7)}
-function monthName(k){if(!k)return 'Selected month';let [y,m]=k.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'})}
-function render(){
- const now=today().slice(0,7), total=expenses.reduce((s,e)=>s+e.amount,0), mt=expenses.filter(e=>monthKey(e.date)===now).reduce((s,e)=>s+e.amount,0);
- $('total').textContent=money(total);$('monthTotal').textContent=money(mt);$('count').textContent=expenses.length;
- const months=[...new Set([now,...expenses.map(e=>monthKey(e.date)).filter(Boolean)])].sort().reverse();
- const prev=$('monthSelect').value;$('monthSelect').innerHTML=months.map(m=>`<option value="${m}">${monthName(m)}</option>`).join('');
- $('monthSelect').value=months.includes(prev)?prev:now;renderMonth();renderHistory();
-}
-function renderMonth(){
- const m=$('monthSelect').value, list=expenses.filter(e=>monthKey(e.date)===m), total=list.reduce((s,e)=>s+e.amount,0);
- $('selectedMonthTotal').textContent=money(total);$('monthCaption').textContent=monthName(m)+' · spending by category';
- const sums=cats.map(c=>({c,v:list.filter(e=>e.category===c).reduce((s,e)=>s+e.amount,0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
- $('categoryChart').innerHTML=sums.length?sums.map(x=>`<div class="barrow"><span>${icons[x.c]} ${x.c}</span><div class="track"><div class="fill" style="width:${total?x.v/total*100:0}%"></div></div><b>${money(x.v)}</b></div>`).join(''):'<div class="empty">No expenses for this month yet.</div>';
-}
-function renderHistory(){
- const f=$('filter').value, list=[...expenses].filter(e=>f==='All'||e.category===f).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.id-a.id);
- $('history').innerHTML=list.length?list.map(e=>`<div class="item"><div class="ico">${icons[e.category]||'📦'}</div><div class="iteminfo"><strong>${escapeHtml(e.note||e.category)}</strong><small>${e.category} · ${new Date((e.date||today())+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</small></div><span class="amt">${money(e.amount)}</span><button class="del" data-del="${e.id}" aria-label="Delete expense">Delete</button></div>`).join(''):'<div class="empty">No expenses here yet. Add one above.</div>';
+$('gDate').value=today();
+
+function save(){
+  syncGroupsFromExpenses();
+  localStorage.setItem(KEY,JSON.stringify(expenses));
+  localStorage.setItem(GROUP_KEY,JSON.stringify(groups));
+  render();
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('expenseForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('amount').value);if(!Number.isFinite(amount)||amount<=0)return;expenses.push({id:Date.now()+Math.random(),amount,category:$('category').value,note:$('note').value.trim(),date:$('date').value||today()});$('amount').value='';$('note').value='';$('date').value=today();save()});
-$('history').addEventListener('click',e=>{const id=e.target.dataset.del;if(id){expenses=expenses.filter(x=>String(x.id)!==id);save()}});
-$('monthSelect').addEventListener('change',renderMonth);$('filter').addEventListener('change',renderHistory);
-$('export').onclick=()=>{const rows=[['Date','Category','Description','Amount'],...expenses.map(e=>[e.date,e.category,e.note,e.amount])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');download('expenses.csv','text/csv',csv)};
-$('backup').onclick=()=>download('expense-backup.json','application/json',JSON.stringify(expenses,null,2));
+function monthKey(d){return (d||'').slice(0,7)}
+function monthName(k){if(!k)return 'Selected month';let [y,m]=k.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'})}
+
+function addGroupName(name){
+  const g=cleanGroup(name);
+  if(!g)return '';
+  const existing=groups.find(x=>x.toLowerCase()===g.toLowerCase());
+  if(existing)return existing;
+  groups.push(g);
+  localStorage.setItem(GROUP_KEY,JSON.stringify(groups));
+  return g;
+}
+
+function setTab(tab){
+  activeTab=tab;
+  const isOverall=tab==='overall';
+  $('overallView').classList.toggle('hidden',!isOverall);
+  $('groupsView').classList.toggle('hidden',isOverall);
+  $('tabOverall').classList.toggle('active',isOverall);
+  $('tabGroups').classList.toggle('active',!isOverall);
+  $('tabOverall').setAttribute('aria-selected',String(isOverall));
+  $('tabGroups').setAttribute('aria-selected',String(!isOverall));
+}
+
+function renderGroupControls(){
+  const prevInput=$('groupInput').value;
+  $('groupInput').innerHTML='<option value="">No group (General)</option>'+groups.map(g=>`<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+  if(groups.includes(prevInput)) $('groupInput').value=prevInput;
+
+  const prevFilter=$('groupFilter').value||'All';
+  $('groupFilter').innerHTML='<option value="All">All groups</option><option value="__general__">General (No group)</option>'+groups.map(g=>`<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+  const validFilters=['All','__general__',...groups];
+  $('groupFilter').value=validFilters.includes(prevFilter)?prevFilter:'All';
+}
+
+function renderCategoryBars(el, list){
+  const total=list.reduce((s,e)=>s+e.amount,0);
+  const sums=cats.map(c=>({c,v:list.filter(e=>e.category===c).reduce((s,e)=>s+e.amount,0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+  el.innerHTML=sums.length?sums.map(x=>`<div class="barrow"><span>${icons[x.c]} ${x.c}</span><div class="track"><div class="fill" style="width:${total?x.v/total*100:0}%"></div></div><b>${money(x.v)}</b></div>`).join(''):'<div class="empty">No expenses yet.</div>';
+}
+
+function renderExpenseList(el, list, showGroupBadge){
+  const sorted=[...list].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.id-a.id);
+  el.innerHTML=sorted.length?sorted.map(e=>{
+    const dateLabel=new Date((e.date||today())+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+    const badge=(showGroupBadge&&e.group)?`<span class="badge">📁 ${escapeHtml(e.group)}</span>`:'';
+    return `<div class="item"><div class="ico">${icons[e.category]||'📦'}</div><div class="iteminfo"><strong>${escapeHtml(e.note||e.category)}</strong><small>${badge}${escapeHtml(e.category)} · ${dateLabel}</small></div><span class="amt">${money(e.amount)}</span><button type="button" class="del" data-del="${e.id}" aria-label="Delete expense">Delete</button></div>`;
+  }).join(''):'<div class="empty">No expenses here yet.</div>';
+}
+
+function render(){
+  renderGroupControls();
+  const now=today().slice(0,7);
+  const total=expenses.reduce((s,e)=>s+e.amount,0);
+  const mt=expenses.filter(e=>monthKey(e.date)===now).reduce((s,e)=>s+e.amount,0);
+  const groupedTotal=expenses.filter(e=>e.group).reduce((s,e)=>s+e.amount,0);
+  const generalTotal=total-groupedTotal;
+
+  $('total').textContent=money(total);
+  $('monthTotal').textContent=money(mt);
+  $('count').textContent=expenses.length;
+  $('overallSplit').textContent=`Personal/General: ${money(generalTotal)} · Groups: ${money(groupedTotal)}`;
+
+  const months=[...new Set([now,...expenses.map(e=>monthKey(e.date)).filter(Boolean)])].sort().reverse();
+  const prev=$('monthSelect').value;
+  $('monthSelect').innerHTML=months.map(m=>`<option value="${m}">${monthName(m)}</option>`).join('');
+  $('monthSelect').value=months.includes(prev)?prev:now;
+
+  renderMonth();
+  renderOverallGroups();
+  renderHistory();
+  renderGroupsTab();
+}
+
+function renderMonth(){
+  const m=$('monthSelect').value, list=expenses.filter(e=>monthKey(e.date)===m), total=list.reduce((s,e)=>s+e.amount,0);
+  $('selectedMonthTotal').textContent=money(total);
+  $('monthCaption').textContent=monthName(m)+' · spending by category';
+  renderCategoryBars($('categoryChart'), list);
+}
+
+function renderOverallGroups(){
+  const el=$('overallGroupSummary');
+  if(!groups.length){
+    el.innerHTML='<div class="empty">No groups yet. Tap <b>Groups</b> or <b>＋ New</b> above to create a group like "Goa Trip".</div>';
+    return;
+  }
+  const rows=groups.map(g=>{
+    const list=expenses.filter(e=>e.group===g);
+    return {g,total:list.reduce((s,e)=>s+e.amount,0),count:list.length};
+  });
+  el.innerHTML=rows.map(r=>`<div class="summary-row"><button type="button" class="summary-link" data-open-group="${escapeHtml(r.g)}">📁 ${escapeHtml(r.g)} <span class="label" style="font-weight:500">(${r.count})</span></button><b>${money(r.total)}</b></div>`).join('');
+}
+
+function renderHistory(){
+  const gf=$('groupFilter').value||'All';
+  const cf=$('filter').value||'All';
+  const list=expenses.filter(e=>{
+    const gOk=gf==='All'||(gf==='__general__'?!e.group:e.group===gf);
+    const cOk=cf==='All'||e.category===cf;
+    return gOk&&cOk;
+  });
+  renderExpenseList($('history'), list, true);
+}
+
+function renderGroupsTab(){
+  if(!groups.includes(activeGroup)) activeGroup=groups[0]||'';
+  const tilesEl=$('groupTiles');
+  if(!groups.length){
+    tilesEl.innerHTML='<div class="empty">Create your first group above (for example: <b>Goa Trip</b>, <b>Home</b>, or <b>Event</b>).</div>';
+    $('activeGroupSection').classList.add('hidden');
+    return;
+  }
+  tilesEl.innerHTML='<div class="group-grid">'+groups.map(g=>{
+    const list=expenses.filter(e=>e.group===g);
+    const total=list.reduce((s,e)=>s+e.amount,0);
+    const cls=g===activeGroup?'group-tile active':'group-tile';
+    return `<button type="button" class="${cls}" data-select-group="${escapeHtml(g)}"><span class="gname">📁 ${escapeHtml(g)}</span><span class="gamt">${money(total)}</span><span class="gmeta">${list.length} ${list.length===1?'expense':'expenses'}</span></button>`;
+  }).join('')+'</div>';
+
+  $('activeGroupSection').classList.remove('hidden');
+  const gList=expenses.filter(e=>e.group===activeGroup);
+  const gTotal=gList.reduce((s,e)=>s+e.amount,0);
+  $('groupHeroName').textContent=activeGroup;
+  $('groupHeroTotal').textContent=money(gTotal);
+  $('groupHeroCount').textContent=gList.length;
+  $('groupAddTitle').textContent=`Add expense to "${activeGroup}"`;
+  renderCategoryBars($('groupCategoryChart'), gList);
+
+  const cf=$('groupCatFilter').value||'All';
+  renderExpenseList($('groupHistory'), gList.filter(e=>cf==='All'||e.category===cf), false);
+}
+
+$('tabOverall').onclick=()=>setTab('overall');
+$('tabGroups').onclick=()=>setTab('groups');
+$('manageGroupsBtn').onclick=()=>setTab('groups');
+
+$('toggleNewGroupBtn').onclick=()=>{
+  $('inlineNewGroupBox').classList.toggle('hidden');
+  if(!$('inlineNewGroupBox').classList.contains('hidden')) $('inlineNewGroupName').focus();
+};
+
+function commitInlineGroup(){
+  const g=addGroupName($('inlineNewGroupName').value);
+  if(!g)return;
+  $('inlineNewGroupName').value='';
+  $('inlineNewGroupBox').classList.add('hidden');
+  render();
+  $('groupInput').value=g;
+}
+$('saveInlineGroupBtn').onclick=commitInlineGroup;
+$('inlineNewGroupName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();commitInlineGroup()}});
+
+$('expenseForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const amount=Number($('amount').value);
+  if(!Number.isFinite(amount)||amount<=0)return;
+  expenses.push({
+    id:Date.now()+Math.random(),
+    amount,
+    category:$('category').value,
+    group:cleanGroup($('groupInput').value),
+    note:$('note').value.trim(),
+    date:$('date').value||today()
+  });
+  $('amount').value='';$('note').value='';$('date').value=today();
+  save();
+});
+
+$('createGroupForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const g=addGroupName($('newGroupName').value);
+  if(!g)return;
+  $('newGroupName').value='';
+  activeGroup=g;
+  save();
+});
+
+$('groupExpenseForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!activeGroup)return;
+  const amount=Number($('gAmount').value);
+  if(!Number.isFinite(amount)||amount<=0)return;
+  expenses.push({
+    id:Date.now()+Math.random(),
+    amount,
+    category:$('gCategory').value,
+    group:activeGroup,
+    note:$('gNote').value.trim(),
+    date:$('gDate').value||today()
+  });
+  $('gAmount').value='';$('gNote').value='';$('gDate').value=today();
+  save();
+});
+
+$('overallGroupSummary').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-open-group]');
+  if(!btn)return;
+  activeGroup=btn.dataset.openGroup;
+  setTab('groups');
+  renderGroupsTab();
+});
+
+$('groupTiles').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-select-group]');
+  if(!btn)return;
+  activeGroup=btn.dataset.selectGroup;
+  renderGroupsTab();
+});
+
+$('deleteActiveGroupBtn').onclick=()=>{
+  if(!activeGroup)return;
+  const count=expenses.filter(e=>e.group===activeGroup).length;
+  const msg=count
+    ? `Remove group "${activeGroup}"? Its ${count} expense(s) will remain in Overall as General (ungrouped).`
+    : `Delete empty group "${activeGroup}"?`;
+  if(!confirm(msg))return;
+  expenses=expenses.map(e=>e.group===activeGroup?{...e,group:''}:e);
+  groups=groups.filter(g=>g!==activeGroup);
+  activeGroup=groups[0]||'';
+  save();
+};
+
+function handleDeleteExpense(e){
+  const btn=e.target.closest('[data-del]');
+  if(!btn)return;
+  const id=btn.dataset.del;
+  expenses=expenses.filter(x=>String(x.id)!==id);
+  save();
+}
+$('history').addEventListener('click',handleDeleteExpense);
+$('groupHistory').addEventListener('click',handleDeleteExpense);
+
+$('monthSelect').addEventListener('change',renderMonth);
+$('groupFilter').addEventListener('change',renderHistory);
+$('filter').addEventListener('change',renderHistory);
+$('groupCatFilter').addEventListener('change',renderGroupsTab);
+
+$('export').onclick=()=>{
+  const rows=[['Date','Group','Category','Description','Amount'],...expenses.map(e=>[e.date,e.group||'General',e.category,e.note,e.amount])];
+  const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  download('expenses.csv','text/csv',csv);
+};
+$('backup').onclick=()=>{
+  const payload={version:2,groups,expenses};
+  download('expense-backup.json','application/json',JSON.stringify(payload,null,2));
+};
 function download(name,type,data){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
 $('restoreBtn').onclick=()=>$('restore').click();
-$('restore').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data)||!data.every(x=>Number(x.amount)>0&&cats.includes(x.category)))throw Error();if(confirm('Replace your current expenses with this backup?')){expenses=data;save()}}catch{alert('That backup file is not valid.')}e.target.value=''};
+$('restore').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    const parsed=JSON.parse(await file.text());
+    const rawExpenses=Array.isArray(parsed)?parsed:(Array.isArray(parsed?.expenses)?parsed.expenses:null);
+    if(!rawExpenses||!rawExpenses.every(x=>Number(x.amount)>0&&cats.includes(x.category)))throw Error();
+    const rawGroups=Array.isArray(parsed?.groups)?parsed.groups.map(cleanGroup).filter(Boolean):[];
+    if(confirm('Replace your current expenses with this backup?')){
+      expenses=rawExpenses.map(x=>({...x,group:cleanGroup(x.group)}));
+      groups=[...new Set(rawGroups)];
+      syncGroupsFromExpenses();
+      activeGroup=groups[0]||'';
+      save();
+    }
+  }catch{alert('That backup file is not valid.')}
+  e.target.value='';
+};
+
 render();
-</script><script>
+</script>
+<script>
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(console.error));
 }
