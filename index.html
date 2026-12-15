@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="My Expenses">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>My Expenses</title>
 <style>
 :root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#758096;--line:#e8ebf1;--accent:#5267e8;--green:#16865b;--red:#d94b59}
@@ -80,4 +85,9 @@ function download(name,type,data){const a=document.createElement('a'),url=URL.cr
 $('restoreBtn').onclick=()=>$('restore').click();
 $('restore').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data)||!data.every(x=>Number(x.amount)>0&&cats.includes(x.category)))throw Error();if(confirm('Replace your current expenses with this backup?')){expenses=data;save()}}catch{alert('That backup file is not valid.')}e.target.value=''};
 render();
-</script></body></html>
+</script><script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(console.error));
+}
+</script>
+</body></html>
