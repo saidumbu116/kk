@@ -1445,7 +1445,7 @@ if (getCloudCfg() && session) {
 
   setInterval(() => {
     if (!document.hidden) syncFromCloud({ uploadLocal: false });
-  }, 15000);
+  }, 5000);
 
   window.addEventListener('focus', () => syncFromCloud({ uploadLocal: false }));
   document.addEventListener('visibilitychange', () => {
