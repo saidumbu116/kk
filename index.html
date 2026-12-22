@@ -11,14 +11,18 @@
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>My Expenses</title>
 <style>
-:root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#758096;--line:#e8ebf1;--accent:#5267e8;--green:#16865b;--red:#d94b59}
+:root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#758096;--line:#e8ebf1;--accent:#5267e8;--green:#16865b;--green-bg:#e8f7f0;--red:#d94b59;--amber:#b86b00;--amber-bg:#fff6e5}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
 main{max-width:620px;margin:auto}
-.top{display:flex;justify-content:space-between;align-items:center;padding:20px 2px 12px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 2px 12px;gap:10px}
 .top h1{font-size:25px;margin:0}
 .sub{color:var(--muted);font-size:13px;margin-top:4px}
+.top-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .pill{background:#e9edff;color:#4357d5;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+.sync-pill{background:#eef0f5;color:var(--muted);border-radius:30px;padding:7px 11px;font-size:12px;font-weight:700;white-space:nowrap;border:0;cursor:pointer}
+.sync-pill.ok{background:var(--green-bg);color:var(--green)}
+.sync-pill.warn{background:var(--amber-bg);color:var(--amber)}
 .card{background:var(--card);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 5px 20px #1b2a4410}
 .hero{background:#17233a;color:white;padding:22px}
 .hero .muted{color:#bdc7d9}
@@ -30,27 +34,34 @@ main{max-width:620px;margin:auto}
 .hero .label{color:#bdc7d9}
 .subline{margin-top:10px;font-size:12px;color:#bdc7d9}
 h2{font-size:17px;margin:0 0 15px}
+h3{font-size:15px;margin:14px 0 8px}
 .field{margin:12px 0}
 .field label{display:block;font-size:13px;font-weight:650;margin-bottom:7px}
-input,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;background:white;color:var(--ink);font:inherit;outline:none}
-input:focus,select:focus{border-color:var(--accent)}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;background:white;color:var(--ink);font:inherit;outline:none}
+textarea{min-height:84px;resize:vertical;line-height:1.45;font-size:14px}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 button{border:0;border-radius:13px;padding:14px 16px;font:700 15px inherit;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
 .primary{width:100%;background:var(--accent);color:white;margin-top:5px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .inline-row{display:flex;gap:8px;align-items:center}
 .inline-row > :first-child{flex:1;min-width:0}
-.mini-btn{background:#eef0ff;color:#4357d5;padding:12px 13px;font-size:13px;border-radius:12px;white-space:nowrap}
+.mini-btn{background:#eef0ff;color:#4357d5;padding:11px 13px;font-size:13px;border-radius:12px;white-space:nowrap}
 .filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .filters select{width:auto;max-width:155px;padding:9px;font-size:14px}
-.item{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}
+.item{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border-bottom:0;padding-bottom:2px}
 .ico{width:40px;height:40px;border-radius:13px;background:#f0f2ff;display:grid;place-items:center;font-size:19px;flex-shrink:0}
 .iteminfo{flex:1;min-width:0}
 .iteminfo strong{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.iteminfo small{color:var(--muted);font-size:12px;display:block;margin-top:2px}
-.badge{display:inline-block;background:#eef0ff;color:#4357d5;border-radius:8px;padding:2px 7px;font-size:11px;font-weight:700;margin-right:5px}
-.amt{font-weight:750;white-space:nowrap}
-.del{background:#fff0f1;color:var(--red);padding:8px 10px;font-size:12px}
+.iteminfo small{color:var(--muted);font-size:12px;display:block;margin-top:3px;line-height:1.4}
+.badge{display:inline-block;background:#eef0ff;color:#4357d5;border-radius:8px;padding:2px 7px;font-size:11px;font-weight:700;margin-right:4px}
+.badge-auto{background:var(--green-bg);color:var(--green)}
+.badge-paste{background:var(--amber-bg);color:var(--amber)}
+.item-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.amt{font-weight:750;white-space:nowrap;font-size:14px}
+.icon-btn{background:#f2f4f8;color:var(--ink);padding:7px 9px;font-size:12px;border-radius:9px}
+.del{background:#fff0f1;color:var(--red);padding:7px 9px;font-size:12px;border-radius:9px}
 .empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:14px}
 .barrow{display:grid;grid-template-columns:105px 1fr 78px;gap:9px;align-items:center;margin:12px 0;font-size:12px}
 .barrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -58,11 +69,15 @@ button{border:0;border-radius:13px;padding:14px 16px;font:700 15px inherit;curso
 .fill{height:100%;background:var(--accent);border-radius:20px}
 .barrow b{text-align:right}
 .actions{display:flex;gap:9px;flex-wrap:wrap}
-.secondary{background:#eef0ff;color:#4357d5;flex:1}
-.danger{background:#fff0f1;color:var(--red);flex:1}
-.hint{font-size:12px;color:var(--muted);line-height:1.5}
-.tabs{display:flex;gap:7px;background:#e9edf5;padding:5px;border-radius:13px;margin:8px 0 12px}
-.tabs button{flex:1;padding:10px;background:transparent;color:var(--muted);font-size:14px}
+.secondary{background:#eef0ff;color:#4357d5;flex:1;min-width:120px}
+.danger{background:#fff0f1;color:var(--red);flex:1;min-width:120px}
+.hint{font-size:12px;color:var(--muted);line-height:1.55;margin:10px 0 0}
+.status{font-size:13px;padding:10px 12px;border-radius:12px;margin-top:10px;line-height:1.45}
+.status.ok{background:var(--green-bg);color:var(--green)}
+.status.err{background:#fff0f1;color:var(--red)}
+.status.info{background:#eef0ff;color:#3d4fc4}
+.tabs{display:flex;gap:6px;background:#e9edf5;padding:5px;border-radius:13px;margin:8px 0 12px}
+.tabs button{flex:1;padding:10px 8px;background:transparent;color:var(--muted);font-size:14px;white-space:nowrap}
 .tabs button.active{background:white;color:var(--ink);box-shadow:0 2px 6px #0000000c}
 .group-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .group-tile{text-align:left;background:#f7f8fc;border:1.5px solid var(--line);border-radius:15px;padding:13px;color:var(--ink);transition:border-color .15s,background .15s}
@@ -73,19 +88,36 @@ button{border:0;border-radius:13px;padding:14px 16px;font:700 15px inherit;curso
 .summary-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);gap:10px}
 .summary-row:last-child{border-bottom:0;padding-bottom:2px}
 .summary-link{background:none;padding:0;color:var(--ink);font:inherit;font-weight:700;text-align:left;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.code-box{background:#11192a;color:#e6ecf8;border-radius:12px;padding:12px;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-all;margin:8px 0;user-select:all}
+details{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fafbfe}
+summary{font-weight:700;font-size:14px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'▾';float:right;color:var(--muted)}
+details[open] summary::after{content:'▴'}
+details ol,details ul{padding-left:18px;margin:10px 0 4px;font-size:13px;line-height:1.65;color:#2e374b}
+details li{margin:4px 0}
+.seg{display:flex;gap:6px;background:#eef0f5;padding:4px;border-radius:11px;margin-bottom:12px}
+.seg button{flex:1;padding:9px;background:transparent;color:var(--muted);font-size:13px;border-radius:8px}
+.seg button.active{background:white;color:var(--ink);box-shadow:0 1px 4px #00000010}
+.modal-backdrop{position:fixed;inset:0;background:#0f172a80;display:flex;align-items:flex-end;justify-content:center;padding:16px;z-index:50}
+.modal{background:white;border-radius:22px;padding:20px;width:100%;max-width:520px;box-shadow:0 16px 40px #00000030;max-height:92vh;overflow:auto}
 .hidden{display:none!important}
-@media (max-width:440px){.group-grid{grid-template-columns:1fr}}
+@media (max-width:440px){.group-grid{grid-template-columns:1fr}.tabs button{font-size:13px;padding:10px 4px}}
 </style>
 </head>
 <body><main>
 <header class="top">
   <div><h1>My Expenses</h1><div class="sub">Your money, clearly tracked.</div></div>
-  <span class="pill">INR ₹</span>
+  <div class="top-right">
+    <button type="button" class="sync-pill" id="syncPill" title="Cloud Sync &amp; Auto-SMS">Local</button>
+    <span class="pill">₹ INR</span>
+  </div>
 </header>
 
 <div class="tabs" role="tablist" aria-label="View mode">
   <button type="button" id="tabOverall" class="active" role="tab" aria-selected="true">Overall</button>
   <button type="button" id="tabGroups" role="tab" aria-selected="false">Groups</button>
+  <button type="button" id="tabAuto" role="tab" aria-selected="false">Auto-Sync</button>
 </div>
 
 <div id="overallView">
@@ -97,6 +129,22 @@ button{border:0;border-radius:13px;padding:14px 16px;font:700 15px inherit;curso
       <div class="stat"><span class="label">Transactions</span><strong id="count">0</strong></div>
     </div>
     <div class="subline" id="overallSplit">Personal/General: ₹0 · Groups: ₹0</div>
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <h2 style="margin:0">Quick paste payment SMS</h2>
+      <button type="button" class="mini-btn" id="toggleSmsBoxBtn">Paste SMS</button>
+    </div>
+    <div id="smsQuickBox" class="hidden" style="margin-top:12px">
+      <textarea id="smsPasteInput" placeholder="Paste any bank/UPI debit SMS here (BoB, Kotak, SBI, HDFC, ICICI, Axis, PhonePe, Paytm, GPay...)"></textarea>
+      <div class="actions" style="margin-top:8px">
+        <button type="button" class="secondary" id="parseSmsFillBtn">Read &amp; fill form</button>
+        <button type="button" class="primary" id="parseSmsAddBtn" style="flex:1;margin:0">⚡ Add instantly</button>
+      </div>
+      <div id="smsPasteStatus" class="status hidden"></div>
+      <p class="hint">Works for any Indian bank — automatically detects amount, shop/person, date, and category, and skips OTPs &amp; duplicates.</p>
+    </div>
   </section>
 
   <section class="card">
@@ -196,6 +244,115 @@ button{border:0;border-radius:13px;padding:14px 16px;font:700 15px inherit;curso
   </div>
 </div>
 
+<div id="autoView" class="hidden">
+  <section class="card hero">
+    <div class="muted label">AUTOMATIC UPI &amp; BANK TRACKING</div>
+    <div style="font-size:24px;font-weight:800;margin:6px 0">Zero typing. Any bank.</div>
+    <div class="subline" id="autoHeroSub">Each person signs in and gets their own private Auto-SMS link for iPhone or Android.</div>
+  </section>
+
+  <!-- Shown when Supabase URL/key not configured yet -->
+  <section class="card hidden" id="cloudUnconfiguredCard">
+    <h2>Connect free Supabase backend</h2>
+    <p class="hint" style="margin-top:0">Your app is running in <b>Local-only mode</b> right now (your existing expenses are completely safe). To enable free multi-user login, cloud sync, and automatic SMS tracking on both iPhone &amp; Android, follow <b>SETUP_GUIDE.md</b> and paste your free Supabase details in <code>config.js</code> — or save them below to test on this device:</p>
+    <div class="field"><label for="cfgUrl">Supabase Project URL</label><input id="cfgUrl" placeholder="https://xxxx.supabase.co"></div>
+    <div class="field"><label for="cfgKey">Supabase Anon / Publishable Key</label><input id="cfgKey" placeholder="eyJ..."></div>
+    <button type="button" class="primary" id="saveCfgBtn">Save &amp; connect</button>
+    <div id="cfgStatus" class="status hidden"></div>
+  </section>
+
+  <!-- Shown when configured, logged out -->
+  <section class="card hidden" id="authCard">
+    <h2 id="authTitle">Sign in for Auto-Sync</h2>
+    <div class="seg">
+      <button type="button" id="authModeLogin" class="active">Sign in</button>
+      <button type="button" id="authModeSignup">Create account</button>
+    </div>
+    <form id="authForm">
+      <div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@gmail.com" required></div>
+      <div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required></div>
+      <button type="submit" class="primary" id="authSubmitBtn">Sign in</button>
+    </form>
+    <div id="authStatus" class="status hidden"></div>
+    <p class="hint">🔒 Your current expenses on this phone will <b>NOT</b> be deleted. The first time you sign in, they are safely uploaded to your private account (duplicates skipped).</p>
+  </section>
+
+  <!-- Shown when logged in -->
+  <section class="card hidden" id="accountCard">
+    <div class="row">
+      <div>
+        <div class="label">SIGNED IN AS</div>
+        <strong id="accountEmail" style="font-size:15px">-</strong>
+      </div>
+      <button type="button" class="del" id="signOutBtn">Sign out</button>
+    </div>
+    <div id="syncStatusBox" class="status info" style="margin-top:12px">Synced</div>
+    <div class="actions" style="margin-top:10px">
+      <button type="button" class="secondary" id="syncNowBtn">↻ Sync now</button>
+      <button type="button" class="secondary" id="uploadLocalBtn">↑ Upload local data</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="webhookCard">
+    <h2>Your private Auto-SMS link</h2>
+    <p class="hint" style="margin-top:0">Paste this link into <b>iPhone Shortcuts</b> or <b>Android MacroDroid</b>. Every time you pay via PhonePe, Paytm, GPay, CRED, or BHIM and a bank SMS arrives, it automatically saves to <b>your</b> account only.</p>
+    <div class="code-box" id="webhookUrlBox">Loading...</div>
+    <div class="actions">
+      <button type="button" class="primary" id="copyWebhookBtn" style="flex:1;margin:0">Copy link</button>
+      <button type="button" class="secondary" id="toggleMaskBtn" style="flex:0 0 auto">Show</button>
+      <button type="button" class="danger" id="regenWebhookBtn" style="flex:0 0 auto">Reset link</button>
+    </div>
+    <div class="actions" style="margin-top:8px">
+      <button type="button" class="secondary" id="sendTestSmsBtn">Send test ₹1 SMS</button>
+    </div>
+    <div id="webhookStatus" class="status hidden"></div>
+    <p class="hint">⚠️ Keep this link private — anyone with it can add expenses to your account. Tap <b>Reset link</b> anytime to create a new one.</p>
+  </section>
+
+  <section class="card">
+    <h2>How to connect your phone (1-time setup)</h2>
+    <details>
+      <summary>📱 iPhone — Apple Shortcuts (Automatic)</summary>
+      <ol>
+        <li>Open the built-in <b>Shortcuts</b> app on your iPhone.</li>
+        <li>Tap <b>Automation</b> (bottom) → <b>＋</b> (top right).</li>
+        <li>Choose <b>Message</b>.</li>
+        <li>Leave Sender blank. Under <b>Message Contains</b>, type <code>debited</code> (you can add a second automation for <code>paid</code> or <code>sent</code> if needed).</li>
+        <li>Select <b>Run Immediately</b> (turns off confirmation prompt). Toggle <b>Notify When Run</b> off if you prefer silent logging.</li>
+        <li>Tap <b>Next → Create New Shortcut → Add Action</b>.</li>
+        <li>Search and add <b>Get Contents of URL</b>.</li>
+        <li>Paste <b>Your private Auto-SMS link</b> into the URL field.</li>
+        <li>Tap the arrow <b>▸</b> → set <b>Method</b> to <b>POST</b>.</li>
+        <li>Set <b>Request Body</b> to <b>JSON</b>, add key <code>sms</code> (Text), and choose <b>Shortcut Input</b> (the incoming message text) as its value.</li>
+        <li>Tap <b>Done</b>. When prompted the first time, tap <b>Always Allow</b>!</li>
+      </ol>
+    </details>
+    <details>
+      <summary>🤖 Android — MacroDroid (SMS + UPI Notifications)</summary>
+      <ol>
+        <li>Install <b>MacroDroid</b> (free from Play Store).</li>
+        <li>Tap <b>Add Macro → Triggers →＋</b>:
+          <ul>
+            <li>Add <b>SMS Received</b> (Matches Text: <code>debited</code>, <code>paid</code>, <code>sent</code>, or Any).</li>
+            <li><i>Optional bonus (catches payments even when no SMS arrives!):</i> also add <b>Notification Received</b> for PhonePe, Paytm, GPay, CRED, and BHIM.</li>
+          </ul>
+        </li>
+        <li>Tap <b>Actions →＋ → Web Interactions → HTTP Request</b>.</li>
+        <li>Method: <b>POST</b>. URL: paste <b>Your private Auto-SMS link</b>.</li>
+        <li>Content-Type: <code>application/json</code>. Body: <code>{"sms":"{sms_message}","sender":"{sms_number}"}</code> (or <code>{not_text}</code> for notification trigger).</li>
+        <li>Save the macro! Test using <b>Send test ₹1 SMS</b> above.</li>
+      </ol>
+    </details>
+    <p class="hint">Works for <b>any Indian bank</b> — Bank of Baroda, Kotak Mahindra, SBI, HDFC, ICICI, Axis, PNB, Canara, Union, IDFC, and more. OTPs, credits, refunds, and duplicates are automatically skipped.</p>
+  </section>
+
+  <section class="card hidden" id="cloudResetCard">
+    <h2>Connection settings</h2>
+    <p class="hint" id="connectedUrlHint" style="margin-top:0"></p>
+    <button type="button" class="danger" id="clearLocalCfgBtn" style="width:100%;margin-top:8px">Clear saved URL override</button>
+  </section>
+</div>
+
 <section class="card">
   <h2>Backup &amp; data</h2>
   <div class="actions">
@@ -204,118 +361,613 @@ button{border:0;border-radius:13px;padding:14px 16px;font:700 15px inherit;curso
     <button type="button" class="secondary" id="restoreBtn">Restore backup</button>
     <input id="restore" type="file" accept="application/json" hidden>
   </div>
-  <p class="hint">Your entries are saved on this device in this browser. Export a backup regularly, especially before changing or clearing your browser data. This version does not sync across devices.</p>
+  <p class="hint" id="storageHint">Your entries are saved on this device in this browser. Export a backup regularly. Sign in under <b>Auto-Sync</b> to back up and sync automatically across phones.</p>
 </section>
 </main>
+
+<!-- Edit expense modal -->
+<div class="modal-backdrop hidden" id="editModal">
+  <div class="modal">
+    <div class="row" style="margin-bottom:8px">
+      <h2 style="margin:0">Edit expense</h2>
+      <button type="button" class="icon-btn" id="closeEditBtn" aria-label="Close">✕</button>
+    </div>
+    <form id="editForm">
+      <input type="hidden" id="editId">
+      <div class="field"><label for="editAmount">Amount (₹)</label><input id="editAmount" type="number" min="0.01" step="0.01" inputmode="decimal" required></div>
+      <div class="field"><label for="editCategory">Category</label><select id="editCategory"><option>Food</option><option>Transport</option><option>Shopping</option><option>Rent &amp; Bills</option><option>Entertainment</option><option>Health</option><option>Travel</option><option>Other</option></select></div>
+      <div class="field"><label for="editGroup">Group</label><select id="editGroup"></select></div>
+      <div class="field"><label for="editNote">Description</label><input id="editNote" maxlength="80"></div>
+      <div class="field"><label for="editDate">Date</label><input id="editDate" type="date" required></div>
+      <div class="actions">
+        <button type="button" class="secondary" id="cancelEditBtn">Cancel</button>
+        <button type="submit" class="primary" style="flex:1;margin:0">Save changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="./config.js"></script>
 <script>
-const KEY='my-expenses-v1', GROUP_KEY='my-expenses-groups-v1';
-const cats=['Food','Transport','Shopping','Rent & Bills','Entertainment','Health','Travel','Other'];
-const icons={'Food':'🍔','Transport':'🚗','Shopping':'🛍️','Rent & Bills':'🏠','Entertainment':'🎬','Health':'💊','Travel':'✈️','Other':'📦'};
-const $=id=>document.getElementById(id);
-const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
-const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
-const cleanGroup=g=>typeof g==='string'?g.trim().slice(0,40):'';
+// Storage keys kept identical to v1/v2 so existing expenses are NEVER lost!
+const KEY = 'my-expenses-v1';
+const GROUP_KEY = 'my-expenses-groups-v1';
+const SESSION_KEY = 'my-expenses-supabase-session-v1';
+const CFG_OVERRIDE_KEY = 'my-expenses-supabase-cfg-v1';
+const LAST_USER_KEY = 'my-expenses-last-user-v1';
 
-let expenses=[];
-try{
-  const raw=JSON.parse(localStorage.getItem(KEY)||'[]');
-  if(Array.isArray(raw)) expenses=raw.map(e=>({...e,group:cleanGroup(e.group)}));
-}catch{expenses=[]}
+const cats = ['Food','Transport','Shopping','Rent & Bills','Entertainment','Health','Travel','Other'];
+const icons = {'Food':'🍔','Transport':'🚗','Shopping':'🛍️','Rent & Bills':'🏠','Entertainment':'🎬','Health':'💊','Travel':'✈️','Other':'📦'};
+const $ = id => document.getElementById(id);
+const money = n => '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+const today = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); };
+const cleanGroup = g => typeof g === 'string' ? g.trim().slice(0, 40) : '';
+const makeClientId = () => 'c-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9);
 
-let groups=[];
-try{
-  const rawG=JSON.parse(localStorage.getItem(GROUP_KEY)||'[]');
-  if(Array.isArray(rawG)) groups=rawG.map(cleanGroup).filter(Boolean);
-}catch{groups=[]}
+// ---------- Local State ----------
+let expenses = [];
+try {
+  const raw = JSON.parse(localStorage.getItem(KEY) || '[]');
+  if (Array.isArray(raw)) {
+    expenses = raw.map(e => ({
+      ...e,
+      group: cleanGroup(e.group),
+      client_id: e.client_id || ('local-' + String(e.id)),
+      source: e.source || 'manual'
+    }));
+  }
+} catch { expenses = []; }
 
-function syncGroupsFromExpenses(){
-  const seen=new Set(groups.map(g=>g.toLowerCase()));
-  for(const e of expenses){
-    const g=cleanGroup(e.group);
-    if(g&&!seen.has(g.toLowerCase())){seen.add(g.toLowerCase());groups.push(g)}
+let groups = [];
+try {
+  const rawG = JSON.parse(localStorage.getItem(GROUP_KEY) || '[]');
+  if (Array.isArray(rawG)) groups = rawG.map(cleanGroup).filter(Boolean);
+} catch { groups = []; }
+
+function syncGroupsFromExpenses() {
+  const seen = new Set(groups.map(g => g.toLowerCase()));
+  for (const e of expenses) {
+    const g = cleanGroup(e.group);
+    if (g && !seen.has(g.toLowerCase())) { seen.add(g.toLowerCase()); groups.push(g); }
   }
 }
 syncGroupsFromExpenses();
 
-let activeTab='overall';
-let activeGroup=groups[0]||'';
-$('date').value=today();
-$('gDate').value=today();
+let activeTab = 'overall';
+let activeGroup = groups[0] || '';
+let authMode = 'login';
+let webhookToken = '';
+let showWebhookFull = false;
+let isSyncing = false;
+let lastSyncText = '';
+let session = null;
+try { session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch { session = null; }
 
-function save(){
+$('date').value = today();
+$('gDate').value = today();
+
+// ---------- Supabase Config Helper ----------
+function getCfgOverride() {
+  try { return JSON.parse(localStorage.getItem(CFG_OVERRIDE_KEY) || 'null'); } catch { return null; }
+}
+function getCloudCfg() {
+  const override = getCfgOverride();
+  const base = window.MY_EXPENSES_CONFIG || {};
+  const url = String(override?.url || base.SUPABASE_URL || '').trim().replace(/\/+$/, '');
+  const key = String(override?.key || base.SUPABASE_ANON_KEY || '').trim();
+  if (!url || !key) return null;
+  return { url, key, isOverride: Boolean(override?.url && override?.key) };
+}
+
+function saveSession(s) {
+  session = s;
+  if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+  else localStorage.removeItem(SESSION_KEY);
+}
+
+// ---------- Universal Indian Bank / UPI SMS Parser (client-side) ----------
+const BANK_PATTERNS = [
+  [/\b(?:bank of baroda|bob|baroda)\b/i, 'Bank of Baroda'],
+  [/\b(?:kotak|kmb)\b/i, 'Kotak Mahindra'],
+  [/\b(?:state bank|sbi)\b/i, 'SBI'],
+  [/\bhdfc\b/i, 'HDFC'],
+  [/\bicici\b/i, 'ICICI'],
+  [/\baxis\b/i, 'Axis Bank'],
+  [/\b(?:punjab national|pnb)\b/i, 'PNB'],
+  [/\bcanara\b/i, 'Canara Bank'],
+  [/\bunion bank\b/i, 'Union Bank'],
+  [/\bidfc\b/i, 'IDFC FIRST'],
+  [/\bindusind\b/i, 'IndusInd'],
+  [/\bfederal\b/i, 'Federal Bank'],
+  [/\byes bank\b/i, 'Yes Bank'],
+  [/\bbank of india|\bboi\b/i, 'Bank of India'],
+  [/\bindian bank\b/i, 'Indian Bank'],
+  [/\bphonepe\b/i, 'PhonePe'],
+  [/\bpaytm\b/i, 'Paytm'],
+  [/\b(?:google pay|gpay)\b/i, 'Google Pay'],
+  [/\bcred\b/i, 'CRED'],
+  [/\bbhim\b/i, 'BHIM']
+];
+const CATEGORY_RULES = [
+  [/(zomato|swiggy|blinkit|zepto|instamart|dominos|domino's|pizza|burger|kfc|mcdonald|starbucks|cafe|coffee|restaurant|hotel|bakery|tea|chai|biryani|food|eat|mess|canteen|dairy|milk)/i, 'Food'],
+  [/(uber|ola|rapido|namma|metro|auto|cab|taxi|fuel|petrol|diesel|iocl|hpcl|bpcl|shell|fastag|toll|parking|bmtc|ksrtc|apsrtc|tsrtc)/i, 'Transport'],
+  [/(irctc|indigo|air india|spicejet|akasa|vistara|makemytrip|mmt|goibibo|redbus|abhibus|cleartrip|yatra|flight|train|bus|airbnb|oyo|agoda)/i, 'Travel'],
+  [/(amazon|flipkart|myntra|ajio|meesho|nykaa|croma|reliance|dmart|d-mart|bigbasket|jiomart|tata|decathlon|ikea|zudio|westside|store|mart|shop|retail)/i, 'Shopping'],
+  [/(rent|electricity|bescom|tneb|mseb|tata power|adani|water|gas|indane|hp gas|bharatgas|jio|airtel|\bvi\b|vodafone|bsnl|act fibernet|broadband|wifi|recharge|bill|insurance|emi|loan|\bcred\b|maintenance|dth|tataplay)/i, 'Rent & Bills'],
+  [/(netflix|prime|hotstar|jiohotstar|spotify|youtube|bookmyshow|pvr|inox|cinema|movie|game|steam|playstation|xbox|sonyliv|zee5)/i, 'Entertainment'],
+  [/(apollo|pharmeasy|1mg|medplus|netmeds|hospital|clinic|doctor|lab|diagnostic|pharmacy|chemist|medical|health|gym|cult|fitness)/i, 'Health']
+];
+const MONTH_MAP = { jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12 };
+
+function toIsoDate(y, m, d) {
+  if (y < 100) y += 2000;
+  if (y < 2000 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return null;
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() + 1 !== m || dt.getUTCDate() !== d) return null;
+  return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
+function extractSmsDate(text) {
+  let m = text.match(/\b(\d{1,2})[-\s/]*(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*[-\s/'.,]*(\d{2,4})\b/i);
+  if (m) { const iso = toIsoDate(+m[3], MONTH_MAP[m[2].toLowerCase()], +m[1]); if (iso) return iso; }
+  m = text.match(/\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b/);
+  if (m) { const iso = toIsoDate(+m[1], +m[2], +m[3]); if (iso) return iso; }
+  m = text.match(/\b(\d{1,2})[-/](\d{1,2})[-/](\d{2,4})\b/);
+  if (m) { const iso = toIsoDate(+m[3], +m[2], +m[1]); if (iso) return iso; }
+  return today();
+}
+function parseSmsText(rawText) {
+  const text = String(rawText || '').replace(/\s+/g, ' ').trim();
+  if (text.length < 8) return { ok: false, reason: 'Please paste a full bank/UPI payment SMS.' };
+  if (/\b(otp|one[\s-]?time[\s-]?password|verification code|verify code|cvv|mpin|pin is)\b/i.test(text))
+    return { ok: false, reason: 'Skipped: this looks like an OTP/security message.' };
+  if (/\b(failed|declined|unsuccessful|rejected|reversed|reversal|refund|refunded|collect request|requested money|has requested|will be debited|due on|upcoming)\b/i.test(text))
+    return { ok: false, reason: 'Skipped: failed, refund, or reminder message.' };
+  const hasDebit = /\b(debited|debit|spent|paid|sent|withdrawn|purchase|txn of|payment of|trf to|transferred)\b/i.test(text);
+  const hasCreditOnly = /\b(credited|received|deposited|salary)\b/i.test(text) && !/\b(debited|spent|paid|sent|withdrawn|purchase)\b/i.test(text);
+  if (hasCreditOnly) return { ok: false, reason: 'Skipped: this looks like money received (credit).' };
+  if (!hasDebit) return { ok: false, reason: 'Could not detect a debit/payment word (debited, paid, spent, sent).' };
+
+  const matches = [
+    ...text.matchAll(/(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d{1,2})?)/gi),
+    ...text.matchAll(/([\d,]+(?:\.\d{1,2})?)\s*(?:rs\.?|inr|₹)/gi)
+  ];
+  let amount = 0;
+  for (const m of matches) {
+    const before = text.slice(Math.max(0, (m.index || 0) - 22), m.index || 0);
+    if (/(?:avl|avbl|avail|available|bal|balance|limit|cl|outstanding|min due|total due)[:.\s]*$/i.test(before)) continue;
+    const v = Number(m[1].replace(/,/g, ''));
+    if (Number.isFinite(v) && v > 0 && v < 10000000) { amount = Math.round(v * 100) / 100; break; }
+  }
+  if (!amount) {
+    const fb = text.match(/\b(?:debited|spent|paid|sent|withdrawn)\s+(?:by|of|for)?\s*([\d,]+(?:\.\d{1,2})?)(?=\s|\.|,|$)/i);
+    if (fb) {
+      const v = Number(fb[1].replace(/,/g, ''));
+      if (Number.isFinite(v) && v > 0 && v < 10000000) amount = Math.round(v * 100) / 100;
+    }
+  }
+  if (!amount) return { ok: false, reason: 'Could not find a payment amount in this SMS.' };
+
+  let bank = '';
+  for (const [re, name] of BANK_PATTERNS) { if (re.test(text)) { bank = name; break; } }
+
+  let merchant = '';
+  const mPatterns = [
+    /\b(?:trf|transferred|paid|sent|debited(?:\s+by)?(?:\s+(?:rs\.?|inr|₹)?\s*[\d,]+(?:\.\d{1,2})?)?)\s+(?:to|towards)\s+(?:vpa\s+)?([A-Za-z0-9@._&\-\s]{2,55}?)(?=\s+(?:on|via|ref|refno|utr|upi|avl|avbl|bal|if not|not you|from|dt|dated)\b|[.,;]|$)/i,
+    /\bspent\s+(?:at|on)\s+([A-Za-z0-9@._&\-\s]{2,55}?)(?=\s+(?:on|via|ref|refno|utr|avl|avbl|bal|if not|not you|from)\b|[.,;]|$)/i,
+    /\bupi\/[a-z0-9]+\/(\d+)\/([A-Za-z0-9@._&\-\s]{2,40})/i,
+    /\bvpa\s+([A-Za-z0-9._\-]+@[A-Za-z0-9._\-]+)/i,
+    /\binfo[:\s]+(?:upi[-/])?([A-Za-z0-9@._&\-\s]{2,45}?)(?=\s+(?:avl|avbl|bal|ref|refno|utr)\b|[.,;]|$)/i,
+    /\btowards\s+([A-Za-z][A-Za-z0-9.&'\-\s]{1,40}?)(?=\s+(?:on|via|ref|refno|utr|upi|avl|avbl|bal|if not|not you|from|dt|dated)\b|[.,;]|$)/i,
+    /\bto\s+([A-Za-z0-9._\-]+@[A-Za-z0-9._\-]+)/i,
+    /\bto\s+([A-Za-z][A-Za-z0-9.&'\-\s]{1,40}?)(?=\s+(?:on|via|ref|refno|utr|upi|avl|avbl|bal|if not|not you|from|dt|dated)\b|[.,;]|$)/i,
+    /\bat\s+([A-Za-z][A-Za-z0-9.&'\-\s]{1,40}?)(?=\s+(?:on|via|ref|refno|utr|upi|avl|avbl|bal|if not|not you|from|dt|dated)\b|[.,;]|$)/i
+  ];
+  for (const re of mPatterns) {
+    const m = text.match(re);
+    const candidate = re.source.includes('\\/(') ? m?.[2] : m?.[1];
+    if (candidate) {
+      const cleaned = candidate
+        .replace(/\b(?:on|via|by|using|ref|refno|utr|upi|txn|avl|avbl|bal|balance|info|dated|dt|not you|if not|call|sms|to block)\b.*$/i, '')
+        .replace(/\s*-\s*(?:kotak|hdfc|icici|sbi|axis|bob|pnb|canara|union|idfc|indusind|federal|yes)\b.*$/i, '')
+        .replace(/[()[\]{}]/g, ' ')
+        .replace(/^[\s.,:/\-]+|[\s.,:/\-]+$/g, '')
+        .replace(/\s+/g, ' ').trim().slice(0, 50);
+      if (cleaned.length >= 2 && !/^(your|account|a\/c|ac|bank|card|upi|rs|inr|self)$/i.test(cleaned)) { merchant = cleaned; break; }
+    }
+  }
+
+  let category = 'Other';
+  for (const [re, c] of CATEGORY_RULES) { if (re.test(`${merchant} ${text}`)) { category = c; break; } }
+
+  const refM = text.match(/\b(?:upi\s*ref(?:\s*no|no)?|ref(?:\s*no|no|\s*id|id)?|utr(?:\s*no|no)?|txn(?:\s*id|id)?|rrn)[:.\s#\-]*([A-Za-z0-9]{6,22})\b/i);
+  const upiSlash = !refM ? text.match(/\bupi\/[a-z0-9]+\/(\d{6,22})\//i) : null;
+  const ref = refM ? refM[1].toUpperCase() : (upiSlash ? upiSlash[1] : '');
+  const date = extractSmsDate(text);
+  let note = merchant || 'UPI / Bank Payment';
+  if (bank && !note.toLowerCase().includes(bank.toLowerCase())) note = `${note} (${bank})`;
+  note = note.slice(0, 80);
+
+  return { ok: true, amount, date, merchant, bank, category, note, ref };
+}
+
+// ---------- Supabase REST + Auth Client (no external CDN needed) ----------
+async function ensureValidSession() {
+  const cfg = getCloudCfg();
+  if (!cfg || !session?.access_token) return null;
+  const expiresAt = session.expires_at ? session.expires_at * 1000 : 0;
+  if (expiresAt && Date.now() < expiresAt - 45000) return session;
+  if (!session.refresh_token) { saveSession(null); return null; }
+
+  const res = await fetch(`${cfg.url}/auth/v1/token?grant_type=refresh_token`, {
+    method: 'POST',
+    headers: { 'apikey': cfg.key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ refresh_token: session.refresh_token })
+  });
+  if (!res.ok) { saveSession(null); return null; }
+  const data = await res.json();
+  const next = {
+    access_token: data.access_token,
+    refresh_token: data.refresh_token,
+    expires_at: data.expires_at || Math.floor(Date.now() / 1000) + (data.expires_in || 3600),
+    user: data.user || session.user
+  };
+  saveSession(next);
+  return next;
+}
+
+async function sbFetch(path, options = {}) {
+  const cfg = getCloudCfg();
+  if (!cfg) throw new Error('Cloud sync is not configured yet.');
+  const sess = await ensureValidSession();
+  if (!sess) throw new Error('Please sign in again.');
+  const headers = {
+    'apikey': cfg.key,
+    'Authorization': `Bearer ${sess.access_token}`,
+    'Content-Type': 'application/json',
+    ...(options.headers || {})
+  };
+  const res = await fetch(`${cfg.url}${path}`, { ...options, headers });
+  if (res.status === 204) return null;
+  const text = await res.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch { data = text; }
+  if (!res.ok) throw new Error((data && (data.message || data.error_description || data.msg || data.hint)) || `Request failed (${res.status})`);
+  return data;
+}
+
+function setStatus(el, msg, kind = 'info') {
+  el.textContent = msg;
+  el.className = `status ${kind}`;
+  el.classList.remove('hidden');
+}
+
+function webhookFullUrl() {
+  const cfg = getCloudCfg();
+  if (!cfg || !webhookToken) return '';
+  return `${cfg.url}/functions/v1/sms-ingest?token=${encodeURIComponent(webhookToken)}`;
+}
+function maskedWebhookUrl() {
+  const cfg = getCloudCfg();
+  if (!cfg || !webhookToken) return 'Loading...';
+  if (showWebhookFull) return webhookFullUrl();
+  return `${cfg.url}/functions/v1/sms-ingest?token=${webhookToken.slice(0, 6)}••••••••••••${webhookToken.slice(-4)}`;
+}
+
+async function loadWebhookToken() {
+  if (!session) return;
+  try {
+    const token = await sbFetch('/rest/v1/rpc/get_my_webhook_token', { method: 'POST', body: '{}' });
+    if (typeof token === 'string' && token) webhookToken = token;
+  } catch (err) {
+    console.error('webhook token error:', err);
+  }
+  renderAutoTab();
+}
+
+async function syncFromCloud({ uploadLocal = false } = {}) {
+  const cfg = getCloudCfg();
+  if (!cfg || !session || isSyncing) return;
+  isSyncing = true;
+  renderSyncPill();
+  try {
+    const currentUserId = session.user?.id || '';
+    const lastUserId = localStorage.getItem(LAST_USER_KEY) || '';
+    const sameOrFirstUser = !lastUserId || lastUserId === currentUserId;
+    if (uploadLocal && sameOrFirstUser) await pushLocalUnsynced();
+
+    const [cloudExpenses, cloudGroups] = await Promise.all([
+      sbFetch('/rest/v1/expenses?select=id,client_id,amount,category,note,group_name,date,source,bank,merchant&order=date.desc,created_at.desc'),
+      sbFetch('/rest/v1/expense_groups?select=id,name&order=name.asc')
+    ]);
+
+    const mapped = (cloudExpenses || []).map(r => ({
+      id: r.id,
+      client_id: r.client_id || r.id,
+      cloud_id: r.id,
+      amount: Number(r.amount),
+      category: cats.includes(r.category) ? r.category : 'Other',
+      note: r.note || '',
+      group: cleanGroup(r.group_name),
+      date: r.date || today(),
+      source: r.source || 'manual',
+      bank: r.bank || '',
+      merchant: r.merchant || ''
+    }));
+
+    // Keep any local-only unsynced items for the same/first user so nothing is ever lost
+    const cloudClientIds = new Set(mapped.map(x => x.client_id));
+    const localOnly = sameOrFirstUser
+      ? expenses.filter(x => !x.cloud_id && !cloudClientIds.has(x.client_id))
+      : [];
+
+    expenses = [...mapped, ...localOnly];
+    const gNames = (cloudGroups || []).map(g => cleanGroup(g.name)).filter(Boolean);
+    const localOnlyGroups = sameOrFirstUser ? groups.filter(g => localOnly.some(e => e.group === g)) : [];
+    const mergedGroups = [...localOnlyGroups, ...gNames];
+    const seenG = new Set();
+    groups = [];
+    for (const g of mergedGroups) {
+      if (g && !seenG.has(g.toLowerCase())) { seenG.add(g.toLowerCase()); groups.push(g); }
+    }
+    syncGroupsFromExpenses();
+    localStorage.setItem(KEY, JSON.stringify(expenses));
+    localStorage.setItem(GROUP_KEY, JSON.stringify(groups));
+    if (currentUserId) localStorage.setItem(LAST_USER_KEY, currentUserId);
+    lastSyncText = 'Synced · ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    if (localOnly.length) lastSyncText += ` (${localOnly.length} local unsynced)`;
+    render();
+  } catch (err) {
+    lastSyncText = 'Sync issue: ' + err.message;
+    console.error(err);
+  } finally {
+    isSyncing = false;
+    renderSyncPill();
+    renderAutoTab();
+  }
+}
+
+async function pushLocalUnsynced() {
+  const localGroups = [...groups];
+  for (const g of localGroups) {
+    try {
+      await sbFetch('/rest/v1/expense_groups', {
+        method: 'POST',
+        headers: { 'Prefer': 'resolution=ignore-duplicates,return=minimal' },
+        body: JSON.stringify({ name: g })
+      });
+    } catch {}
+  }
+
+  const unsynced = expenses.filter(e => !e.cloud_id);
+  if (!unsynced.length) return 0;
+
+  // Insert in chunks of 50 with ignore-duplicates on (user_id, client_id)
+  let pushed = 0;
+  for (let i = 0; i < unsynced.length; i += 50) {
+    const chunk = unsynced.slice(i, i + 50).map(e => ({
+      client_id: e.client_id || ('local-' + String(e.id)),
+      amount: Number(e.amount),
+      category: cats.includes(e.category) ? e.category : 'Other',
+      note: String(e.note || '').slice(0, 80),
+      group_name: cleanGroup(e.group),
+      date: e.date || today(),
+      source: ['manual','sms','paste'].includes(e.source) ? e.source : 'manual',
+      bank: String(e.bank || ''),
+      merchant: String(e.merchant || '')
+    }));
+    await sbFetch('/rest/v1/expenses?on_conflict=user_id,client_id', {
+      method: 'POST',
+      headers: { 'Prefer': 'resolution=ignore-duplicates,return=minimal' },
+      body: JSON.stringify(chunk)
+    });
+    pushed += chunk.length;
+  }
+  return pushed;
+}
+
+async function pushSingleExpense(entry) {
+  if (!getCloudCfg() || !session) return;
+  try {
+    const rows = await sbFetch('/rest/v1/expenses?on_conflict=user_id,client_id', {
+      method: 'POST',
+      headers: { 'Prefer': 'return=representation' },
+      body: JSON.stringify({
+        client_id: entry.client_id,
+        amount: Number(entry.amount),
+        category: entry.category,
+        note: String(entry.note || '').slice(0, 80),
+        group_name: cleanGroup(entry.group),
+        date: entry.date || today(),
+        source: entry.source || 'manual',
+        bank: entry.bank || '',
+        merchant: entry.merchant || ''
+      })
+    });
+    if (Array.isArray(rows) && rows[0]) {
+      entry.cloud_id = rows[0].id;
+      entry.id = rows[0].id;
+      localStorage.setItem(KEY, JSON.stringify(expenses));
+      lastSyncText = 'Synced · ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      renderSyncPill();
+    }
+  } catch (err) {
+    lastSyncText = 'Saved locally (will sync later)';
+    renderSyncPill();
+    console.warn('Cloud push failed:', err);
+  }
+}
+
+async function updateCloudExpense(entry) {
+  if (!getCloudCfg() || !session || !entry.cloud_id) return;
+  try {
+    await sbFetch(`/rest/v1/expenses?id=eq.${encodeURIComponent(entry.cloud_id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({
+        amount: Number(entry.amount),
+        category: entry.category,
+        note: String(entry.note || '').slice(0, 80),
+        group_name: cleanGroup(entry.group),
+        date: entry.date || today()
+      })
+    });
+    lastSyncText = 'Synced · ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    renderSyncPill();
+  } catch (err) { console.warn('Cloud update failed:', err); }
+}
+
+async function deleteCloudExpense(entry) {
+  if (!getCloudCfg() || !session || !entry?.cloud_id) return;
+  try {
+    await sbFetch(`/rest/v1/expenses?id=eq.${encodeURIComponent(entry.cloud_id)}`, { method: 'DELETE' });
+  } catch (err) { console.warn('Cloud delete failed:', err); }
+}
+
+async function pushGroupName(name) {
+  if (!getCloudCfg() || !session || !name) return;
+  try {
+    await sbFetch('/rest/v1/expense_groups', {
+      method: 'POST',
+      headers: { 'Prefer': 'resolution=ignore-duplicates,return=minimal' },
+      body: JSON.stringify({ name })
+    });
+  } catch (err) { console.warn('Cloud group push failed:', err); }
+}
+
+async function deleteCloudGroup(name) {
+  if (!getCloudCfg() || !session || !name) return;
+  try {
+    await sbFetch(`/rest/v1/expenses?group_name=eq.${encodeURIComponent(name)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ group_name: '' })
+    });
+    await sbFetch(`/rest/v1/expense_groups?name=eq.${encodeURIComponent(name)}`, { method: 'DELETE' });
+  } catch (err) { console.warn('Cloud group delete failed:', err); }
+}
+
+// ---------- Core Helpers & Rendering ----------
+function save() {
   syncGroupsFromExpenses();
-  localStorage.setItem(KEY,JSON.stringify(expenses));
-  localStorage.setItem(GROUP_KEY,JSON.stringify(groups));
+  localStorage.setItem(KEY, JSON.stringify(expenses));
+  localStorage.setItem(GROUP_KEY, JSON.stringify(groups));
   render();
 }
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function monthKey(d){return (d||'').slice(0,7)}
-function monthName(k){if(!k)return 'Selected month';let [y,m]=k.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'})}
-
-function addGroupName(name){
-  const g=cleanGroup(name);
-  if(!g)return '';
-  const existing=groups.find(x=>x.toLowerCase()===g.toLowerCase());
-  if(existing)return existing;
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+function monthKey(d) { return (d || '').slice(0, 7); }
+function monthName(k) {
+  if (!k) return 'Selected month';
+  const [y, m] = k.split('-').map(Number);
+  return new Date(y, m - 1, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+}
+function addGroupName(name) {
+  const g = cleanGroup(name);
+  if (!g) return '';
+  const existing = groups.find(x => x.toLowerCase() === g.toLowerCase());
+  if (existing) return existing;
   groups.push(g);
-  localStorage.setItem(GROUP_KEY,JSON.stringify(groups));
+  localStorage.setItem(GROUP_KEY, JSON.stringify(groups));
+  pushGroupName(g);
   return g;
 }
 
-function setTab(tab){
-  activeTab=tab;
-  const isOverall=tab==='overall';
-  $('overallView').classList.toggle('hidden',!isOverall);
-  $('groupsView').classList.toggle('hidden',isOverall);
-  $('tabOverall').classList.toggle('active',isOverall);
-  $('tabGroups').classList.toggle('active',!isOverall);
-  $('tabOverall').setAttribute('aria-selected',String(isOverall));
-  $('tabGroups').setAttribute('aria-selected',String(!isOverall));
+function setTab(tab) {
+  activeTab = tab;
+  $('overallView').classList.toggle('hidden', tab !== 'overall');
+  $('groupsView').classList.toggle('hidden', tab !== 'groups');
+  $('autoView').classList.toggle('hidden', tab !== 'auto');
+  $('tabOverall').classList.toggle('active', tab === 'overall');
+  $('tabGroups').classList.toggle('active', tab === 'groups');
+  $('tabAuto').classList.toggle('active', tab === 'auto');
+  $('tabOverall').setAttribute('aria-selected', String(tab === 'overall'));
+  $('tabGroups').setAttribute('aria-selected', String(tab === 'groups'));
+  $('tabAuto').setAttribute('aria-selected', String(tab === 'auto'));
+  if (tab === 'auto') renderAutoTab();
 }
 
-function renderGroupControls(){
-  const prevInput=$('groupInput').value;
-  $('groupInput').innerHTML='<option value="">No group (General)</option>'+groups.map(g=>`<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
-  if(groups.includes(prevInput)) $('groupInput').value=prevInput;
-
-  const prevFilter=$('groupFilter').value||'All';
-  $('groupFilter').innerHTML='<option value="All">All groups</option><option value="__general__">General (No group)</option>'+groups.map(g=>`<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
-  const validFilters=['All','__general__',...groups];
-  $('groupFilter').value=validFilters.includes(prevFilter)?prevFilter:'All';
+function renderSyncPill() {
+  const el = $('syncPill');
+  const cfg = getCloudCfg();
+  if (!cfg) { el.textContent = 'Local'; el.className = 'sync-pill'; return; }
+  if (!session) { el.textContent = 'Sign in'; el.className = 'sync-pill warn'; return; }
+  if (isSyncing) { el.textContent = 'Syncing…'; el.className = 'sync-pill warn'; return; }
+  el.textContent = '☁ Synced';
+  el.className = 'sync-pill ok';
 }
 
-function renderCategoryBars(el, list){
-  const total=list.reduce((s,e)=>s+e.amount,0);
-  const sums=cats.map(c=>({c,v:list.filter(e=>e.category===c).reduce((s,e)=>s+e.amount,0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
-  el.innerHTML=sums.length?sums.map(x=>`<div class="barrow"><span>${icons[x.c]} ${x.c}</span><div class="track"><div class="fill" style="width:${total?x.v/total*100:0}%"></div></div><b>${money(x.v)}</b></div>`).join(''):'<div class="empty">No expenses yet.</div>';
+function renderAutoTab() {
+  const cfg = getCloudCfg();
+  $('cloudUnconfiguredCard').classList.toggle('hidden', Boolean(cfg));
+  $('authCard').classList.toggle('hidden', !cfg || Boolean(session));
+  $('accountCard').classList.toggle('hidden', !cfg || !session);
+  $('webhookCard').classList.toggle('hidden', !cfg || !session);
+  $('cloudResetCard').classList.toggle('hidden', !cfg?.isOverride);
+  if (cfg?.isOverride) $('connectedUrlHint').textContent = `Using custom URL saved on this browser: ${cfg.url}`;
+
+  if (cfg && session) {
+    $('accountEmail').textContent = session.user?.email || 'Signed in';
+    $('webhookUrlBox').textContent = maskedWebhookUrl();
+    $('toggleMaskBtn').textContent = showWebhookFull ? 'Hide' : 'Show';
+    $('syncStatusBox').textContent = lastSyncText || 'Connected & ready to sync.';
+    $('storageHint').innerHTML = 'Your entries are saved locally <b>and</b> synced to your private Supabase cloud account.';
+    const unsyncedCount = expenses.filter(e => !e.cloud_id).length;
+    $('uploadLocalBtn').textContent = unsyncedCount ? `↑ Upload local (${unsyncedCount})` : '↑ Upload local data';
+  } else {
+    $('storageHint').innerHTML = 'Your entries are saved on this device in this browser. Export a backup regularly. Sign in under <b>Auto-Sync</b> to back up and sync automatically across phones.';
+  }
 }
 
-function renderExpenseList(el, list, showGroupBadge){
-  const sorted=[...list].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.id-a.id);
-  el.innerHTML=sorted.length?sorted.map(e=>{
-    const dateLabel=new Date((e.date||today())+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
-    const badge=(showGroupBadge&&e.group)?`<span class="badge">📁 ${escapeHtml(e.group)}</span>`:'';
-    return `<div class="item"><div class="ico">${icons[e.category]||'📦'}</div><div class="iteminfo"><strong>${escapeHtml(e.note||e.category)}</strong><small>${badge}${escapeHtml(e.category)} · ${dateLabel}</small></div><span class="amt">${money(e.amount)}</span><button type="button" class="del" data-del="${e.id}" aria-label="Delete expense">Delete</button></div>`;
-  }).join(''):'<div class="empty">No expenses here yet.</div>';
+function renderGroupControls() {
+  const prevInput = $('groupInput').value;
+  $('groupInput').innerHTML = '<option value="">No group (General)</option>' + groups.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+  if (groups.includes(prevInput)) $('groupInput').value = prevInput;
+
+  const prevFilter = $('groupFilter').value || 'All';
+  $('groupFilter').innerHTML = '<option value="All">All groups</option><option value="__general__">General (No group)</option>' + groups.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+  const validFilters = ['All', '__general__', ...groups];
+  $('groupFilter').value = validFilters.includes(prevFilter) ? prevFilter : 'All';
+
+  $('editGroup').innerHTML = '<option value="">No group (General)</option>' + groups.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
 }
 
-function render(){
+function renderCategoryBars(el, list) {
+  const total = list.reduce((s, e) => s + Number(e.amount), 0);
+  const sums = cats.map(c => ({ c, v: list.filter(e => e.category === c).reduce((s, e) => s + Number(e.amount), 0) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+  el.innerHTML = sums.length
+    ? sums.map(x => `<div class="barrow"><span>${icons[x.c]} ${x.c}</span><div class="track"><div class="fill" style="width:${total ? x.v / total * 100 : 0}%"></div></div><b>${money(x.v)}</b></div>`).join('')
+    : '<div class="empty">No expenses yet.</div>';
+}
+
+function renderExpenseList(el, list, showGroupBadge) {
+  const sorted = [...list].sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.id).localeCompare(String(a.id)));
+  el.innerHTML = sorted.length
+    ? sorted.map(e => {
+        const dateLabel = new Date((e.date || today()) + 'T12:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        const gBadge = (showGroupBadge && e.group) ? `<span class="badge">📁 ${escapeHtml(e.group)}</span>` : '';
+        const sBadge = e.source === 'sms' ? '<span class="badge badge-auto">⚡ Auto</span>' : (e.source === 'paste' ? '<span class="badge badge-paste">📋 SMS</span>' : '');
+        const eid = escapeHtml(String(e.id));
+        return `<div class="item"><div class="ico">${icons[e.category] || '📦'}</div><div class="iteminfo"><strong>${escapeHtml(e.note || e.category)}</strong><small>${sBadge}${gBadge}${escapeHtml(e.category)} · ${dateLabel}</small></div><div class="item-actions"><span class="amt">${money(e.amount)}</span><button type="button" class="icon-btn" data-edit="${eid}" aria-label="Edit expense">Edit</button><button type="button" class="del" data-del="${eid}" aria-label="Delete expense">Del</button></div></div>`;
+      }).join('')
+    : '<div class="empty">No expenses here yet.</div>';
+}
+
+function render() {
   renderGroupControls();
-  const now=today().slice(0,7);
-  const total=expenses.reduce((s,e)=>s+e.amount,0);
-  const mt=expenses.filter(e=>monthKey(e.date)===now).reduce((s,e)=>s+e.amount,0);
-  const groupedTotal=expenses.filter(e=>e.group).reduce((s,e)=>s+e.amount,0);
-  const generalTotal=total-groupedTotal;
+  renderSyncPill();
+  const now = today().slice(0, 7);
+  const total = expenses.reduce((s, e) => s + Number(e.amount), 0);
+  const mt = expenses.filter(e => monthKey(e.date) === now).reduce((s, e) => s + Number(e.amount), 0);
+  const groupedTotal = expenses.filter(e => e.group).reduce((s, e) => s + Number(e.amount), 0);
 
-  $('total').textContent=money(total);
-  $('monthTotal').textContent=money(mt);
-  $('count').textContent=expenses.length;
-  $('overallSplit').textContent=`Personal/General: ${money(generalTotal)} · Groups: ${money(groupedTotal)}`;
+  $('total').textContent = money(total);
+  $('monthTotal').textContent = money(mt);
+  $('count').textContent = expenses.length;
+  $('overallSplit').textContent = `Personal/General: ${money(total - groupedTotal)} · Groups: ${money(groupedTotal)}`;
 
-  const months=[...new Set([now,...expenses.map(e=>monthKey(e.date)).filter(Boolean)])].sort().reverse();
-  const prev=$('monthSelect').value;
-  $('monthSelect').innerHTML=months.map(m=>`<option value="${m}">${monthName(m)}</option>`).join('');
-  $('monthSelect').value=months.includes(prev)?prev:now;
+  const months = [...new Set([now, ...expenses.map(e => monthKey(e.date)).filter(Boolean)])].sort().reverse();
+  const prev = $('monthSelect').value;
+  $('monthSelect').innerHTML = months.map(m => `<option value="${m}">${monthName(m)}</option>`).join('');
+  $('monthSelect').value = months.includes(prev) ? prev : now;
 
   renderMonth();
   renderOverallGroups();
@@ -323,200 +975,470 @@ function render(){
   renderGroupsTab();
 }
 
-function renderMonth(){
-  const m=$('monthSelect').value, list=expenses.filter(e=>monthKey(e.date)===m), total=list.reduce((s,e)=>s+e.amount,0);
-  $('selectedMonthTotal').textContent=money(total);
-  $('monthCaption').textContent=monthName(m)+' · spending by category';
+function renderMonth() {
+  const m = $('monthSelect').value;
+  const list = expenses.filter(e => monthKey(e.date) === m);
+  $('selectedMonthTotal').textContent = money(list.reduce((s, e) => s + Number(e.amount), 0));
+  $('monthCaption').textContent = monthName(m) + ' · spending by category';
   renderCategoryBars($('categoryChart'), list);
 }
 
-function renderOverallGroups(){
-  const el=$('overallGroupSummary');
-  if(!groups.length){
-    el.innerHTML='<div class="empty">No groups yet. Tap <b>Groups</b> or <b>＋ New</b> above to create a group like "Goa Trip".</div>';
+function renderOverallGroups() {
+  const el = $('overallGroupSummary');
+  if (!groups.length) {
+    el.innerHTML = '<div class="empty">No groups yet. Tap <b>Groups</b> or <b>＋ New</b> above to create a group like "Goa Trip".</div>';
     return;
   }
-  const rows=groups.map(g=>{
-    const list=expenses.filter(e=>e.group===g);
-    return {g,total:list.reduce((s,e)=>s+e.amount,0),count:list.length};
+  const rows = groups.map(g => {
+    const list = expenses.filter(e => e.group === g);
+    return { g, total: list.reduce((s, e) => s + Number(e.amount), 0), count: list.length };
   });
-  el.innerHTML=rows.map(r=>`<div class="summary-row"><button type="button" class="summary-link" data-open-group="${escapeHtml(r.g)}">📁 ${escapeHtml(r.g)} <span class="label" style="font-weight:500">(${r.count})</span></button><b>${money(r.total)}</b></div>`).join('');
+  el.innerHTML = rows.map(r => `<div class="summary-row"><button type="button" class="summary-link" data-open-group="${escapeHtml(r.g)}">📁 ${escapeHtml(r.g)} <span class="label" style="font-weight:500">(${r.count})</span></button><b>${money(r.total)}</b></div>`).join('');
 }
 
-function renderHistory(){
-  const gf=$('groupFilter').value||'All';
-  const cf=$('filter').value||'All';
-  const list=expenses.filter(e=>{
-    const gOk=gf==='All'||(gf==='__general__'?!e.group:e.group===gf);
-    const cOk=cf==='All'||e.category===cf;
-    return gOk&&cOk;
-  });
+function renderHistory() {
+  const gf = $('groupFilter').value || 'All';
+  const cf = $('filter').value || 'All';
+  const list = expenses.filter(e => (gf === 'All' || (gf === '__general__' ? !e.group : e.group === gf)) && (cf === 'All' || e.category === cf));
   renderExpenseList($('history'), list, true);
 }
 
-function renderGroupsTab(){
-  if(!groups.includes(activeGroup)) activeGroup=groups[0]||'';
-  const tilesEl=$('groupTiles');
-  if(!groups.length){
-    tilesEl.innerHTML='<div class="empty">Create your first group above (for example: <b>Goa Trip</b>, <b>Home</b>, or <b>Event</b>).</div>';
+function renderGroupsTab() {
+  if (!groups.includes(activeGroup)) activeGroup = groups[0] || '';
+  const tilesEl = $('groupTiles');
+  if (!groups.length) {
+    tilesEl.innerHTML = '<div class="empty">Create your first group above (for example: <b>Goa Trip</b>, <b>Home</b>, or <b>Event</b>).</div>';
     $('activeGroupSection').classList.add('hidden');
     return;
   }
-  tilesEl.innerHTML='<div class="group-grid">'+groups.map(g=>{
-    const list=expenses.filter(e=>e.group===g);
-    const total=list.reduce((s,e)=>s+e.amount,0);
-    const cls=g===activeGroup?'group-tile active':'group-tile';
-    return `<button type="button" class="${cls}" data-select-group="${escapeHtml(g)}"><span class="gname">📁 ${escapeHtml(g)}</span><span class="gamt">${money(total)}</span><span class="gmeta">${list.length} ${list.length===1?'expense':'expenses'}</span></button>`;
-  }).join('')+'</div>';
+  tilesEl.innerHTML = '<div class="group-grid">' + groups.map(g => {
+    const list = expenses.filter(e => e.group === g);
+    const total = list.reduce((s, e) => s + Number(e.amount), 0);
+    return `<button type="button" class="${g === activeGroup ? 'group-tile active' : 'group-tile'}" data-select-group="${escapeHtml(g)}"><span class="gname">📁 ${escapeHtml(g)}</span><span class="gamt">${money(total)}</span><span class="gmeta">${list.length} ${list.length === 1 ? 'expense' : 'expenses'}</span></button>`;
+  }).join('') + '</div>';
 
   $('activeGroupSection').classList.remove('hidden');
-  const gList=expenses.filter(e=>e.group===activeGroup);
-  const gTotal=gList.reduce((s,e)=>s+e.amount,0);
-  $('groupHeroName').textContent=activeGroup;
-  $('groupHeroTotal').textContent=money(gTotal);
-  $('groupHeroCount').textContent=gList.length;
-  $('groupAddTitle').textContent=`Add expense to "${activeGroup}"`;
+  const gList = expenses.filter(e => e.group === activeGroup);
+  $('groupHeroName').textContent = activeGroup;
+  $('groupHeroTotal').textContent = money(gList.reduce((s, e) => s + Number(e.amount), 0));
+  $('groupHeroCount').textContent = gList.length;
+  $('groupAddTitle').textContent = `Add expense to "${activeGroup}"`;
   renderCategoryBars($('groupCategoryChart'), gList);
-
-  const cf=$('groupCatFilter').value||'All';
-  renderExpenseList($('groupHistory'), gList.filter(e=>cf==='All'||e.category===cf), false);
+  const cf = $('groupCatFilter').value || 'All';
+  renderExpenseList($('groupHistory'), gList.filter(e => cf === 'All' || e.category === cf), false);
 }
 
-$('tabOverall').onclick=()=>setTab('overall');
-$('tabGroups').onclick=()=>setTab('groups');
-$('manageGroupsBtn').onclick=()=>setTab('groups');
+// ---------- Navigation & UI Handlers ----------
+$('tabOverall').onclick = () => setTab('overall');
+$('tabGroups').onclick = () => setTab('groups');
+$('tabAuto').onclick = () => setTab('auto');
+$('syncPill').onclick = () => setTab('auto');
+$('manageGroupsBtn').onclick = () => setTab('groups');
 
-$('toggleNewGroupBtn').onclick=()=>{
-  $('inlineNewGroupBox').classList.toggle('hidden');
-  if(!$('inlineNewGroupBox').classList.contains('hidden')) $('inlineNewGroupName').focus();
+$('toggleSmsBoxBtn').onclick = () => {
+  const box = $('smsQuickBox');
+  box.classList.toggle('hidden');
+  if (!box.classList.contains('hidden')) $('smsPasteInput').focus();
 };
 
-function commitInlineGroup(){
-  const g=addGroupName($('inlineNewGroupName').value);
-  if(!g)return;
-  $('inlineNewGroupName').value='';
+$('parseSmsFillBtn').onclick = () => {
+  const res = parseSmsText($('smsPasteInput').value);
+  if (!res.ok) return setStatus($('smsPasteStatus'), res.reason, 'err');
+  $('amount').value = res.amount;
+  $('category').value = res.category;
+  $('note').value = res.note;
+  $('date').value = res.date;
+  setStatus($('smsPasteStatus'), `Found ${money(res.amount)} · ${res.category} (${res.date}). Review below and tap Add expense.`, 'ok');
+  $('amount').scrollIntoView({ behavior: 'smooth', block: 'center' });
+};
+
+$('parseSmsAddBtn').onclick = () => {
+  const res = parseSmsText($('smsPasteInput').value);
+  if (!res.ok) return setStatus($('smsPasteStatus'), res.reason, 'err');
+  // Light duplicate guard for same date + amount + note
+  const dup = expenses.some(e => e.date === res.date && Number(e.amount) === res.amount && (e.note || '').toLowerCase() === res.note.toLowerCase());
+  if (dup && !confirm(`Looks like ${money(res.amount)} (${res.note}) on ${res.date} is already added. Add again?`)) return;
+  const entry = {
+    id: Date.now() + Math.random(),
+    client_id: makeClientId(),
+    amount: res.amount,
+    category: res.category,
+    group: cleanGroup($('groupInput').value),
+    note: res.note,
+    date: res.date,
+    source: 'paste',
+    bank: res.bank,
+    merchant: res.merchant
+  };
+  expenses.push(entry);
+  save();
+  pushSingleExpense(entry);
+  $('smsPasteInput').value = '';
+  setStatus($('smsPasteStatus'), `Added ${money(res.amount)} · ${res.note} (${res.category})!`, 'ok');
+};
+
+$('toggleNewGroupBtn').onclick = () => {
+  $('inlineNewGroupBox').classList.toggle('hidden');
+  if (!$('inlineNewGroupBox').classList.contains('hidden')) $('inlineNewGroupName').focus();
+};
+function commitInlineGroup() {
+  const g = addGroupName($('inlineNewGroupName').value);
+  if (!g) return;
+  $('inlineNewGroupName').value = '';
   $('inlineNewGroupBox').classList.add('hidden');
   render();
-  $('groupInput').value=g;
+  $('groupInput').value = g;
 }
-$('saveInlineGroupBtn').onclick=commitInlineGroup;
-$('inlineNewGroupName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();commitInlineGroup()}});
+$('saveInlineGroupBtn').onclick = commitInlineGroup;
+$('inlineNewGroupName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); commitInlineGroup(); } });
 
-$('expenseForm').addEventListener('submit',e=>{
+$('expenseForm').addEventListener('submit', e => {
   e.preventDefault();
-  const amount=Number($('amount').value);
-  if(!Number.isFinite(amount)||amount<=0)return;
-  expenses.push({
-    id:Date.now()+Math.random(),
+  const amount = Number($('amount').value);
+  if (!Number.isFinite(amount) || amount <= 0) return;
+  const entry = {
+    id: Date.now() + Math.random(),
+    client_id: makeClientId(),
     amount,
-    category:$('category').value,
-    group:cleanGroup($('groupInput').value),
-    note:$('note').value.trim(),
-    date:$('date').value||today()
-  });
-  $('amount').value='';$('note').value='';$('date').value=today();
+    category: $('category').value,
+    group: cleanGroup($('groupInput').value),
+    note: $('note').value.trim(),
+    date: $('date').value || today(),
+    source: 'manual',
+    bank: '',
+    merchant: ''
+  };
+  expenses.push(entry);
+  $('amount').value = ''; $('note').value = ''; $('date').value = today();
+  save();
+  pushSingleExpense(entry);
+});
+
+$('createGroupForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const g = addGroupName($('newGroupName').value);
+  if (!g) return;
+  $('newGroupName').value = '';
+  activeGroup = g;
   save();
 });
 
-$('createGroupForm').addEventListener('submit',e=>{
+$('groupExpenseForm').addEventListener('submit', e => {
   e.preventDefault();
-  const g=addGroupName($('newGroupName').value);
-  if(!g)return;
-  $('newGroupName').value='';
-  activeGroup=g;
-  save();
-});
-
-$('groupExpenseForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  if(!activeGroup)return;
-  const amount=Number($('gAmount').value);
-  if(!Number.isFinite(amount)||amount<=0)return;
-  expenses.push({
-    id:Date.now()+Math.random(),
+  if (!activeGroup) return;
+  const amount = Number($('gAmount').value);
+  if (!Number.isFinite(amount) || amount <= 0) return;
+  const entry = {
+    id: Date.now() + Math.random(),
+    client_id: makeClientId(),
     amount,
-    category:$('gCategory').value,
-    group:activeGroup,
-    note:$('gNote').value.trim(),
-    date:$('gDate').value||today()
-  });
-  $('gAmount').value='';$('gNote').value='';$('gDate').value=today();
+    category: $('gCategory').value,
+    group: activeGroup,
+    note: $('gNote').value.trim(),
+    date: $('gDate').value || today(),
+    source: 'manual',
+    bank: '',
+    merchant: ''
+  };
+  expenses.push(entry);
+  $('gAmount').value = ''; $('gNote').value = ''; $('gDate').value = today();
   save();
+  pushSingleExpense(entry);
 });
 
-$('overallGroupSummary').addEventListener('click',e=>{
-  const btn=e.target.closest('[data-open-group]');
-  if(!btn)return;
-  activeGroup=btn.dataset.openGroup;
+$('overallGroupSummary').addEventListener('click', e => {
+  const btn = e.target.closest('[data-open-group]');
+  if (!btn) return;
+  activeGroup = btn.dataset.openGroup;
   setTab('groups');
   renderGroupsTab();
 });
 
-$('groupTiles').addEventListener('click',e=>{
-  const btn=e.target.closest('[data-select-group]');
-  if(!btn)return;
-  activeGroup=btn.dataset.selectGroup;
+$('groupTiles').addEventListener('click', e => {
+  const btn = e.target.closest('[data-select-group]');
+  if (!btn) return;
+  activeGroup = btn.dataset.selectGroup;
   renderGroupsTab();
 });
 
-$('deleteActiveGroupBtn').onclick=()=>{
-  if(!activeGroup)return;
-  const count=expenses.filter(e=>e.group===activeGroup).length;
-  const msg=count
-    ? `Remove group "${activeGroup}"? Its ${count} expense(s) will remain in Overall as General (ungrouped).`
-    : `Delete empty group "${activeGroup}"?`;
-  if(!confirm(msg))return;
-  expenses=expenses.map(e=>e.group===activeGroup?{...e,group:''}:e);
-  groups=groups.filter(g=>g!==activeGroup);
-  activeGroup=groups[0]||'';
+$('deleteActiveGroupBtn').onclick = () => {
+  if (!activeGroup) return;
+  const nameToRemove = activeGroup;
+  const count = expenses.filter(e => e.group === nameToRemove).length;
+  const msg = count ? `Remove group "${nameToRemove}"? Its ${count} expense(s) will remain in Overall as General.` : `Delete empty group "${nameToRemove}"?`;
+  if (!confirm(msg)) return;
+  expenses = expenses.map(e => e.group === nameToRemove ? { ...e, group: '' } : e);
+  groups = groups.filter(g => g !== nameToRemove);
+  activeGroup = groups[0] || '';
   save();
+  deleteCloudGroup(nameToRemove);
 };
 
-function handleDeleteExpense(e){
-  const btn=e.target.closest('[data-del]');
-  if(!btn)return;
-  const id=btn.dataset.del;
-  expenses=expenses.filter(x=>String(x.id)!==id);
-  save();
+function handleListAction(e) {
+  const delBtn = e.target.closest('[data-del]');
+  if (delBtn) {
+    const id = delBtn.dataset.del;
+    const target = expenses.find(x => String(x.id) === id);
+    if (!target) return;
+    expenses = expenses.filter(x => String(x.id) !== id);
+    save();
+    deleteCloudExpense(target);
+    return;
+  }
+  const editBtn = e.target.closest('[data-edit]');
+  if (editBtn) {
+    const target = expenses.find(x => String(x.id) === editBtn.dataset.edit);
+    if (!target) return;
+    renderGroupControls();
+    $('editId').value = String(target.id);
+    $('editAmount').value = target.amount;
+    $('editCategory').value = target.category;
+    $('editGroup').value = target.group || '';
+    $('editNote').value = target.note || '';
+    $('editDate').value = target.date || today();
+    $('editModal').classList.remove('hidden');
+  }
 }
-$('history').addEventListener('click',handleDeleteExpense);
-$('groupHistory').addEventListener('click',handleDeleteExpense);
+$('history').addEventListener('click', handleListAction);
+$('groupHistory').addEventListener('click', handleListAction);
 
-$('monthSelect').addEventListener('change',renderMonth);
-$('groupFilter').addEventListener('change',renderHistory);
-$('filter').addEventListener('change',renderHistory);
-$('groupCatFilter').addEventListener('change',renderGroupsTab);
+const closeModal = () => $('editModal').classList.add('hidden');
+$('closeEditBtn').onclick = closeModal;
+$('cancelEditBtn').onclick = closeModal;
+$('editModal').addEventListener('click', e => { if (e.target === $('editModal')) closeModal(); });
 
-$('export').onclick=()=>{
-  const rows=[['Date','Group','Category','Description','Amount'],...expenses.map(e=>[e.date,e.group||'General',e.category,e.note,e.amount])];
-  const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
-  download('expenses.csv','text/csv',csv);
+$('editForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const target = expenses.find(x => String(x.id) === $('editId').value);
+  if (!target) return closeModal();
+  const amt = Number($('editAmount').value);
+  if (!Number.isFinite(amt) || amt <= 0) return;
+  target.amount = amt;
+  target.category = $('editCategory').value;
+  target.group = cleanGroup($('editGroup').value);
+  target.note = $('editNote').value.trim();
+  target.date = $('editDate').value || today();
+  closeModal();
+  save();
+  updateCloudExpense(target);
+});
+
+$('monthSelect').addEventListener('change', renderMonth);
+$('groupFilter').addEventListener('change', renderHistory);
+$('filter').addEventListener('change', renderHistory);
+$('groupCatFilter').addEventListener('change', renderGroupsTab);
+
+// ---------- Auto-Sync & Auth Handlers ----------
+$('saveCfgBtn').onclick = () => {
+  const url = $('cfgUrl').value.trim().replace(/\/+$/, '');
+  const key = $('cfgKey').value.trim();
+  if (!/^https:\/\/.+\.supabase\.co$/i.test(url)) return setStatus($('cfgStatus'), 'Please enter a valid Supabase URL (https://xxxx.supabase.co).', 'err');
+  if (key.length < 20) return setStatus($('cfgStatus'), 'Please enter your Supabase anon/publishable key.', 'err');
+  localStorage.setItem(CFG_OVERRIDE_KEY, JSON.stringify({ url, key }));
+  setStatus($('cfgStatus'), 'Saved! Connecting...', 'ok');
+  renderSyncPill();
+  renderAutoTab();
 };
-$('backup').onclick=()=>{
-  const payload={version:2,groups,expenses};
-  download('expense-backup.json','application/json',JSON.stringify(payload,null,2));
+$('clearLocalCfgBtn').onclick = () => {
+  if (!confirm('Clear the custom Supabase URL saved in this browser?')) return;
+  localStorage.removeItem(CFG_OVERRIDE_KEY);
+  const signedOutUid = session?.user?.id || '';
+  if (signedOutUid) localStorage.setItem(LAST_USER_KEY, signedOutUid);
+  saveSession(null);
+  webhookToken = '';
+  renderSyncPill();
+  renderAutoTab();
 };
-function download(name,type,data){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
-$('restoreBtn').onclick=()=>$('restore').click();
-$('restore').onchange=async e=>{
-  const file=e.target.files[0];if(!file)return;
-  try{
-    const parsed=JSON.parse(await file.text());
-    const rawExpenses=Array.isArray(parsed)?parsed:(Array.isArray(parsed?.expenses)?parsed.expenses:null);
-    if(!rawExpenses||!rawExpenses.every(x=>Number(x.amount)>0&&cats.includes(x.category)))throw Error();
-    const rawGroups=Array.isArray(parsed?.groups)?parsed.groups.map(cleanGroup).filter(Boolean):[];
-    if(confirm('Replace your current expenses with this backup?')){
-      expenses=rawExpenses.map(x=>({...x,group:cleanGroup(x.group)}));
-      groups=[...new Set(rawGroups)];
-      syncGroupsFromExpenses();
-      activeGroup=groups[0]||'';
-      save();
+
+$('authModeLogin').onclick = () => {
+  authMode = 'login';
+  $('authModeLogin').classList.add('active');
+  $('authModeSignup').classList.remove('active');
+  $('authTitle').textContent = 'Sign in for Auto-Sync';
+  $('authSubmitBtn').textContent = 'Sign in';
+  $('authPassword').setAttribute('autocomplete', 'current-password');
+  $('authStatus').classList.add('hidden');
+};
+$('authModeSignup').onclick = () => {
+  authMode = 'signup';
+  $('authModeSignup').classList.add('active');
+  $('authModeLogin').classList.remove('active');
+  $('authTitle').textContent = 'Create your free account';
+  $('authSubmitBtn').textContent = 'Create account';
+  $('authPassword').setAttribute('autocomplete', 'new-password');
+  $('authStatus').classList.add('hidden');
+};
+
+$('authForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const cfg = getCloudCfg();
+  if (!cfg) return;
+  const email = $('authEmail').value.trim();
+  const password = $('authPassword').value;
+  $('authSubmitBtn').disabled = true;
+  setStatus($('authStatus'), authMode === 'signup' ? 'Creating account...' : 'Signing in...', 'info');
+  try {
+    const endpoint = authMode === 'signup'
+      ? `${cfg.url}/auth/v1/signup`
+      : `${cfg.url}/auth/v1/token?grant_type=password`;
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'apikey': cfg.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.msg || data.error_description || data.message || 'Authentication failed.');
+
+    if (!data.access_token) {
+      setStatus($('authStatus'), 'Account created! Please check your email to confirm, then sign in.', 'ok');
+      return;
     }
-  }catch{alert('That backup file is not valid.')}
-  e.target.value='';
+
+    saveSession({
+      access_token: data.access_token,
+      refresh_token: data.refresh_token,
+      expires_at: data.expires_at || Math.floor(Date.now() / 1000) + (data.expires_in || 3600),
+      user: data.user
+    });
+    $('authPassword').value = '';
+    $('authStatus').classList.add('hidden');
+    await Promise.all([loadWebhookToken(), syncFromCloud({ uploadLocal: true })]);
+    renderAutoTab();
+  } catch (err) {
+    setStatus($('authStatus'), err.message, 'err');
+  } finally {
+    $('authSubmitBtn').disabled = false;
+  }
+});
+
+$('signOutBtn').onclick = async () => {
+  if (!confirm('Sign out? Your local expenses remain safely on this device.')) return;
+  try { await sbFetch('/auth/v1/logout', { method: 'POST' }); } catch {}
+  const signedOutUid = session?.user?.id || '';
+  if (signedOutUid) localStorage.setItem(LAST_USER_KEY, signedOutUid);
+  saveSession(null);
+  webhookToken = '';
+  lastSyncText = '';
+  // Clear cloud_id so if another person signs in later, local copy stays separate unless they upload
+  renderSyncPill();
+  renderAutoTab();
 };
 
+$('syncNowBtn').onclick = () => syncFromCloud({ uploadLocal: false });
+$('uploadLocalBtn').onclick = async () => {
+  $('uploadLocalBtn').disabled = true;
+  try {
+    const count = await pushLocalUnsynced();
+    await syncFromCloud({ uploadLocal: false });
+    lastSyncText = count ? `Uploaded ${count} local expense(s) & synced!` : 'Everything is already synced!';
+    renderAutoTab();
+  } catch (err) {
+    lastSyncText = 'Upload failed: ' + err.message;
+    renderAutoTab();
+  } finally {
+    $('uploadLocalBtn').disabled = false;
+  }
+};
+
+$('copyWebhookBtn').onclick = async () => {
+  const url = webhookFullUrl();
+  if (!url) return;
+  try {
+    await navigator.clipboard.writeText(url);
+    setStatus($('webhookStatus'), 'Copied! Paste this into iPhone Shortcuts or Android MacroDroid.', 'ok');
+  } catch {
+    showWebhookFull = true;
+    renderAutoTab();
+    setStatus($('webhookStatus'), 'Tap and copy the link shown above.', 'info');
+  }
+};
+$('toggleMaskBtn').onclick = () => { showWebhookFull = !showWebhookFull; renderAutoTab(); };
+$('regenWebhookBtn').onclick = async () => {
+  if (!confirm('Reset your Auto-SMS link? The old link will stop working immediately.')) return;
+  try {
+    const token = await sbFetch('/rest/v1/rpc/regenerate_webhook_token', { method: 'POST', body: '{}' });
+    if (typeof token === 'string' && token) {
+      webhookToken = token;
+      renderAutoTab();
+      setStatus($('webhookStatus'), 'New link generated! Update it in your phone automation.', 'ok');
+    }
+  } catch (err) { setStatus($('webhookStatus'), err.message, 'err'); }
+};
+$('sendTestSmsBtn').onclick = async () => {
+  const url = webhookFullUrl();
+  if (!url) return;
+  $('sendTestSmsBtn').disabled = true;
+  setStatus($('webhookStatus'), 'Sending test Bank of Baroda ₹1 SMS...', 'info');
+  try {
+    const testSms = `Your A/c XXXX1234 debited by Rs.1.00 on ${today()} to Zomato Test via UPI Ref ${Math.floor(100000000000 + Math.random() * 899999999999)}. Avl Bal Rs.5000.00 - Bank of Baroda`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sms: testSms, sender: 'BOBSMS' })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || 'Webhook test failed');
+    if (data.saved) {
+      await syncFromCloud({ uploadLocal: false });
+      setStatus($('webhookStatus'), `Success! Auto-added ${money(data.expense.amount)} · ${data.expense.note} (${data.expense.category}). Check your Overall tab!`, 'ok');
+    } else {
+      setStatus($('webhookStatus'), `Connected, skipped: ${data.reason}`, 'info');
+    }
+  } catch (err) {
+    setStatus($('webhookStatus'), 'Test failed: ' + err.message + '. Make sure sms-ingest Edge Function is deployed with --no-verify-jwt.', 'err');
+  } finally {
+    $('sendTestSmsBtn').disabled = false;
+  }
+};
+
+// ---------- Backup & Export ----------
+$('export').onclick = () => {
+  const rows = [['Date','Group','Category','Source','Description','Amount'], ...expenses.map(e => [e.date, e.group || 'General', e.category, e.source || 'manual', e.note, e.amount])];
+  const csv = rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
+  download('expenses.csv', 'text/csv', csv);
+};
+$('backup').onclick = () => {
+  download('expense-backup.json', 'application/json', JSON.stringify({ version: 3, groups, expenses }, null, 2));
+};
+function download(name, type, data) {
+  const a = document.createElement('a'), url = URL.createObjectURL(new Blob([data], { type }));
+  a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url);
+}
+$('restoreBtn').onclick = () => $('restore').click();
+$('restore').onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    const rawExpenses = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.expenses) ? parsed.expenses : null);
+    if (!rawExpenses || !rawExpenses.every(x => Number(x.amount) > 0 && cats.includes(x.category))) throw Error();
+    const rawGroups = Array.isArray(parsed?.groups) ? parsed.groups.map(cleanGroup).filter(Boolean) : [];
+    if (confirm('Replace your current expenses with this backup?')) {
+      expenses = rawExpenses.map(x => ({
+        ...x,
+        group: cleanGroup(x.group),
+        client_id: x.client_id || ('local-' + String(x.id || makeClientId())),
+        cloud_id: undefined,
+        source: x.source || 'manual'
+      }));
+      groups = [...new Set(rawGroups)];
+      syncGroupsFromExpenses();
+      activeGroup = groups[0] || '';
+      save();
+      if (getCloudCfg() && session) {
+        await pushLocalUnsynced();
+        await syncFromCloud({ uploadLocal: false });
+      }
+    }
+  } catch { alert('That backup file is not valid.'); }
+  e.target.value = '';
+};
+
+// ---------- Init ----------
 render();
+if (getCloudCfg() && session) {
+  loadWebhookToken();
+  syncFromCloud({ uploadLocal: false });
+}
 </script>
 <script>
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
