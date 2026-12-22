@@ -317,7 +317,7 @@ details li{margin:4px 0}
         <li>Open the built-in <b>Shortcuts</b> app on your iPhone.</li>
         <li>Tap <b>Automation</b> (bottom) → <b>＋</b> (top right).</li>
         <li>Choose <b>Message</b>.</li>
-        <li>Leave Sender blank. Under <b>Message Contains</b>, type <code>debited</code> (you can add a second automation for <code>paid</code> or <code>sent</code> if needed).</li>
+        <li>Leave Sender blank. Under <b>Message Contains</b>, enter <code>Dr.</code>, <code>debited</code>, <code>paid</code>, or <code>sent</code>. For maximum coverage, create separate automations or use <b>Any</b> message and let the app filter it.</li>
         <li>Select <b>Run Immediately</b> (turns off confirmation prompt). Toggle <b>Notify When Run</b> off if you prefer silent logging.</li>
         <li>Tap <b>Next → Create New Shortcut → Add Action</b>.</li>
         <li>Search and add <b>Get Contents of URL</b>.</li>
@@ -333,7 +333,7 @@ details li{margin:4px 0}
         <li>Install <b>MacroDroid</b> (free from Play Store).</li>
         <li>Tap <b>Add Macro → Triggers →＋</b>:
           <ul>
-            <li>Add <b>SMS Received</b> (Matches Text: <code>debited</code>, <code>paid</code>, <code>sent</code>, or Any).</li>
+            <li>Add <b>SMS Received</b> (Matches Text: <code>Dr.</code>, <code>debited</code>, <code>paid</code>, <code>sent</code>, or <b>Any</b>).</li>
             <li><i>Optional bonus (catches payments even when no SMS arrives!):</i> also add <b>Notification Received</b> for PhonePe, Paytm, GPay, CRED, and BHIM.</li>
           </ul>
         </li>
@@ -1381,6 +1381,7 @@ $('sendTestSmsBtn').onclick = async () => {
     });
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || 'Webhook test failed');
+
     if (data.saved) {
       await syncFromCloud({ uploadLocal: false });
       setStatus($('webhookStatus'), `Success! Auto-added ${money(data.expense.amount)} · ${data.expense.note} (${data.expense.category}). Check your Overall tab!`, 'ok');

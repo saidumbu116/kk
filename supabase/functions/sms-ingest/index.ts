@@ -81,6 +81,12 @@ function extractDate(text: string): string {
     const iso = toIsoDate(Number(m[1]), Number(m[2]), Number(m[3]));
     if (iso) return iso;
   }
+  // YYYY:MM:DD (also accepts YYYY:MM:DD HH:MM:SS)
+  m = text.match(/\b(20\d{2})[:-](\d{1,2})[:-](\d{1,2})\b/);
+  if (m) {
+    const iso = toIsoDate(Number(m[1]), Number(m[2]), Number(m[3]));
+    if (iso) return iso;
+  }
   // DD-MM-YY or DD/MM/YYYY
   m = text.match(/\b(\d{1,2})[-/](\d{1,2})[-/](\d{2,4})\b/);
   if (m) {
@@ -119,13 +125,13 @@ function cleanMerchant(raw: string): string {
 
 function extractMerchant(text: string): string {
   const patterns = [
+    /\bcr\.?(?:\s+to)?\s+(?:vpa\s+)?([A-Za-z0-9@._&\-\s]{2,55}?)(?=\s+(?:ref|refno|utr|upi|avl|avbl|bal|on|via|dated|dt|from)\b|[.,;]|$)/i,
     /\b(?:trf|transferred|paid|sent|debited(?:\s+by)?(?:\s+(?:rs\.?|inr|₹)?\s*[\d,]+(?:\.\d{1,2})?)?)\s+(?:to|towards)\s+(?:vpa\s+)?([A-Za-z0-9@._&\-\s]{2,55}?)(?=\s+(?:on|via|ref|refno|utr|upi|avl|avbl|bal|if not|not you|from|dt|dated)\b|[.,;]|$)/i,
     /\bspent\s+(?:at|on)\s+([A-Za-z0-9@._&\-\s]{2,55}?)(?=\s+(?:on|via|ref|refno|utr|avl|avbl|bal|if not|not you|from)\b|[.,;]|$)/i,
     /\bupi\/[a-z0-9]+\/(\d+)\/([A-Za-z0-9@._&\-\s]{2,40})/i,
     /\bvpa\s+([A-Za-z0-9._\-]+@[A-Za-z0-9._\-]+)/i,
     /\binfo[:\s]+(?:upi[-/])?([A-Za-z0-9@._&\-\s]{2,45}?)(?=\s+(?:avl|avbl|bal|ref|refno|utr)\b|[.,;]|$)/i,
     /\btowards\s+([A-Za-z][A-Za-z0-9.&'\-\s]{1,40}?)(?=\s+(?:on|via|ref|refno|utr|upi|avl|avbl|bal|if not|not you|from|dt|dated)\b|[.,;]|$)/i,
-    /\bto\s+([A-Za-z0-9._\-]+@[A-Za-z0-9._\-]+)/i,
     /\bto\s+([A-Za-z][A-Za-z0-9.&'\-\s]{1,40}?)(?=\s+(?:on|via|ref|refno|utr|upi|avl|avbl|bal|if not|not you|from|dt|dated)\b|[.,;]|$)/i,
     /\bat\s+([A-Za-z][A-Za-z0-9.&'\-\s]{1,40}?)(?=\s+(?:on|via|ref|refno|utr|upi|avl|avbl|bal|if not|not you|from|dt|dated)\b|[.,;]|$)/i,
   ];
@@ -178,8 +184,8 @@ function parseIndianDebitSms(rawText: string, sender = ""): ParseResult {
   }
 
   // 3. Require a debit / payment keyword
-  const hasDebit = /\b(debited|debit|spent|paid|sent|withdrawn|purchase|txn of|payment of|trf to|transferred)\b/i.test(text);
-  const hasCreditOnly = /\b(credited|received|deposited|salary)\b/i.test(text) && !/\b(debited|spent|paid|sent|withdrawn|purchase)\b/i.test(text);
+  const hasDebit = /\b(dr\.?(?:\s+from)?|debited|debit|spent|paid|sent|withdrawn|purchase|txn of|payment of|trf to|transferred)\b/i.test(text);
+  const hasCreditOnly = /\b(cr\.?(?:\s+to)?|credited|received|deposited|salary)\b/i.test(text) && !/\b(dr\.?(?:\s+from)?|debited|debit|spent|paid|sent|withdrawn|purchase|txn of|payment of|trf to|transferred)\b/i.test(text);
   if (hasCreditOnly) return { ok: false, reason: "Ignored credit / received money alert" };
   if (!hasDebit) return { ok: false, reason: "No debit/payment keyword found" };
 
@@ -207,7 +213,7 @@ function parseIndianDebitSms(rawText: string, sender = ""): ParseResult {
 
   if (!amount) {
     // Fallback for SBI-style SMS without Rs./INR prefix, e.g. "debited by 35.0 on date..."
-    const fb = text.match(/\b(?:debited|spent|paid|sent|withdrawn)\s+(?:by|of|for)?\s*([\d,]+(?:\.\d{1,2})?)(?=\s|\.|,|$)/i);
+    const fb = text.match(/\b(?:dr\.?(?:\s+from)?|debited|spent|paid|sent|withdrawn)\s+(?:by|of|for)?\s*(?:rs\.?|inr|₹)?\s*([\d,]+(?:\.\d{1,2})?)(?=\s|\.|,|$)/i);
     if (fb) {
       const val = Number(fb[1].replace(/,/g, ""));
       if (Number.isFinite(val) && val > 0 && val < 10_000_000) {
