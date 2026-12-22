@@ -511,6 +511,8 @@ function extractSmsDate(text) {
   if (m) { const iso = toIsoDate(+m[3], MONTH_MAP[m[2].toLowerCase()], +m[1]); if (iso) return iso; }
   m = text.match(/\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b/);
   if (m) { const iso = toIsoDate(+m[1], +m[2], +m[3]); if (iso) return iso; }
+  m = text.match(/\b(20\d{2})[:-](\d{1,2})[:-](\d{1,2})\b/);
+  if (m) { const iso = toIsoDate(+m[1], +m[2], +m[3]); if (iso) return iso; }
   m = text.match(/\b(\d{1,2})[-/](\d{1,2})[-/](\d{2,4})\b/);
   if (m) { const iso = toIsoDate(+m[3], +m[2], +m[1]); if (iso) return iso; }
   return today();
@@ -520,12 +522,12 @@ function parseSmsText(rawText) {
   if (text.length < 8) return { ok: false, reason: 'Please paste a full bank/UPI payment SMS.' };
   if (/\b(otp|one[\s-]?time[\s-]?password|verification code|verify code|cvv|mpin|pin is)\b/i.test(text))
     return { ok: false, reason: 'Skipped: this looks like an OTP/security message.' };
-  if (/\b(failed|declined|unsuccessful|rejected|reversed|reversal|refund|refunded|collect request|requested money|has requested|will be debited|due on|upcoming)\b/i.test(text))
+  if (/\b(failed|declined|unsuccessful|rejected|reversed|refund|refunded|collect request|requested money|has requested|will be debited|due on|upcoming)\b/i.test(text))
     return { ok: false, reason: 'Skipped: failed, refund, or reminder message.' };
-  const hasDebit = /\b(debited|debit|spent|paid|sent|withdrawn|purchase|txn of|payment of|trf to|transferred)\b/i.test(text);
-  const hasCreditOnly = /\b(credited|received|deposited|salary)\b/i.test(text) && !/\b(debited|spent|paid|sent|withdrawn|purchase)\b/i.test(text);
+  const hasDebit = /\b(dr\.?|debited|debit|spent|paid|sent|withdrawn|purchase|txn of|payment of|trf to|transferred)\b/i.test(text);
+  const hasCreditOnly = /\b(cr\.?|credited|received|deposited|salary)\b/i.test(text) && !/\b(dr\.?|debited|debit|spent|paid|sent|withdrawn|purchase|txn of|payment of|trf to|transferred)\b/i.test(text);
   if (hasCreditOnly) return { ok: false, reason: 'Skipped: this looks like money received (credit).' };
-  if (!hasDebit) return { ok: false, reason: 'Could not detect a debit/payment word (debited, paid, spent, sent).' };
+  if (!hasDebit) return { ok: false, reason: 'Could not detect a debit/payment word (Dr., debited, paid, spent, sent).' };
 
   const matches = [
     ...text.matchAll(/(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d{1,2})?)/gi),
@@ -539,7 +541,7 @@ function parseSmsText(rawText) {
     if (Number.isFinite(v) && v > 0 && v < 10000000) { amount = Math.round(v * 100) / 100; break; }
   }
   if (!amount) {
-    const fb = text.match(/\b(?:debited|spent|paid|sent|withdrawn)\s+(?:by|of|for)?\s*([\d,]+(?:\.\d{1,2})?)(?=\s|\.|,|$)/i);
+    const fb = text.match(/\b(?:dr\.?|debited|spent|paid|sent|withdrawn)\s+(?:by|of|for)?\s*(?:rs\.?|inr|₹)?\s*([\d,]+(?:\.\d{1,2})?)(?=\s|\.\s|,|$)/i);
     if (fb) {
       const v = Number(fb[1].replace(/,/g, ''));
       if (Number.isFinite(v) && v > 0 && v < 10000000) amount = Math.round(v * 100) / 100;
@@ -552,6 +554,7 @@ function parseSmsText(rawText) {
 
   let merchant = '';
   const mPatterns = [
+    /\bcr\.?(?:\s+to)?\s+(?:vpa\s+)?([A-Za-z0-9@._&\-\s]{2,55}?)(?=\s+(?:ref|refno|utr|upi|avl|avbl|bal|on|via|dated|dt|from)\b|[.,;]|$)/i,
     /\b(?:trf|transferred|paid|sent|debited(?:\s+by)?(?:\s+(?:rs\.?|inr|₹)?\s*[\d,]+(?:\.\d{1,2})?)?)\s+(?:to|towards)\s+(?:vpa\s+)?([A-Za-z0-9@._&\-\s]{2,55}?)(?=\s+(?:on|via|ref|refno|utr|upi|avl|avbl|bal|if not|not you|from|dt|dated)\b|[.,;]|$)/i,
     /\bspent\s+(?:at|on)\s+([A-Za-z0-9@._&\-\s]{2,55}?)(?=\s+(?:on|via|ref|refno|utr|avl|avbl|bal|if not|not you|from)\b|[.,;]|$)/i,
     /\bupi\/[a-z0-9]+\/(\d+)\/([A-Za-z0-9@._&\-\s]{2,40})/i,
