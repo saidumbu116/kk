@@ -885,7 +885,10 @@ function setTab(tab) {
   $('tabOverall').setAttribute('aria-selected', String(tab === 'overall'));
   $('tabGroups').setAttribute('aria-selected', String(tab === 'groups'));
   $('tabAuto').setAttribute('aria-selected', String(tab === 'auto'));
-  if (tab === 'auto') renderAutoTab();
+  if (tab === 'auto') {
+    renderAutoTab();
+    if (getCloudCfg() && session) syncFromCloud({ uploadLocal: false });
+  }
 }
 
 function renderSyncPill() {
@@ -1015,10 +1018,7 @@ function renderGroupsTab() {
     return;
   }
   tilesEl.innerHTML = '<div class="group-grid">' + groups.map(g => {
-    const list = expenses.filter(e => e.group === g);
-    const total = list.reduce((s, e) => s + Number(e.amount), 0);
-    return `<button type="button" class="${g === activeGroup ? 'group-tile active' : 'group-tile'}" data-select-group="${escapeHtml(g)}"><span class="gname">📁 ${escapeHtml(g)}</span><span class="gamt">${money(total)}</span><span class="gmeta">${list.length} ${list.length === 1 ? 'expense' : 'expenses'}</span></button>`;
-  }).join('') + '</div>';
+  }). join('') + '</div>';
 
   $('activeGroupSection').classList.remove('hidden');
   const gList = expenses.filter(e => e.group === activeGroup);
@@ -1442,6 +1442,15 @@ render();
 if (getCloudCfg() && session) {
   loadWebhookToken();
   syncFromCloud({ uploadLocal: false });
+
+  setInterval(() => {
+    if (!document.hidden) syncFromCloud({ uploadLocal: false });
+  }, 15000);
+
+  window.addEventListener('focus', () => syncFromCloud({ uploadLocal: false }));
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncFromCloud({ uploadLocal: false });
+  });
 }
 </script>
 <script>
