@@ -1276,7 +1276,7 @@ $('authForm').addEventListener('submit', async e => {
   e.preventDefault();
   const cfg = getCloudCfg();
   if (!cfg) return;
-  const email = $('authEmail').value.trim();
+  const email = $('authEmail').value.trim().toLowerCase();
   const password = $('authPassword').value;
   $('authSubmitBtn').disabled = true;
   setStatus($('authStatus'), authMode === 'signup' ? 'Creating account...' : 'Signing in...', 'info');
@@ -1308,7 +1308,13 @@ $('authForm').addEventListener('submit', async e => {
     await Promise.all([loadWebhookToken(), syncFromCloud({ uploadLocal: true })]);
     renderAutoTab();
   } catch (err) {
-    setStatus($('authStatus'), err.message, 'err');
+    const raw = String(err.message || '').toLowerCase();
+    let message = err.message;
+    if (raw.includes('email not confirmed')) message = 'Email not confirmed yet. Open the confirmation email, confirm the account, then try Sign in again.';
+    else if (raw.includes('invalid login credentials')) message = 'Email or password is incorrect. Check the email and password, then try again.';
+    else if (raw.includes('user already registered')) message = 'This email is already registered. Tap Sign in instead of Create account.';
+    else if (raw.includes('signup is disabled')) message = 'Account creation is currently disabled in Supabase.';
+    setStatus($('authStatus'), message, 'err');
   } finally {
     $('authSubmitBtn').disabled = false;
   }
