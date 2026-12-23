@@ -1284,10 +1284,13 @@ $('authForm').addEventListener('submit', async e => {
     const endpoint = authMode === 'signup'
       ? `${cfg.url}/auth/v1/signup`
       : `${cfg.url}/auth/v1/token?grant_type=password`;
+    const body = authMode === 'signup'
+      ? { email, password, data: {}, email_redirect_to: `${window.location.origin}${window.location.pathname}` }
+      : { grant_type: 'password', email, password };
     const res = await fetch(endpoint, {
       method: 'POST',
       headers: { 'apikey': cfg.key, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password })
+      body: JSON.stringify(body)
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.msg || data.error_description || data.message || 'Authentication failed.');
